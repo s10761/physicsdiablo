@@ -64,8 +64,23 @@ function home() {
     const parts = pickedGroups.flatMap(g => groups[g].sort((a, b) => partOf(a) - partOf(b) || (a.partLabel || "").localeCompare(b.partLabel || "") || a.id - b.id));
     runQuiz(parts, `PhysicsDiablo questions: ${pickedGroups.join(", ")}`);
   };
-  list.append(el("label", null, "How many questions?"), nSel, el("div", "row"), go);
-  list.querySelector(".row").append(el("span", "meta", `${groupNames.length} questions available.`));
+  const row = el("div", "row");
+  row.append(go);
+  const s = store.get("stats", { mistakes: [] });
+  const missed = BANK.filter(q => s.mistakes.includes(q.id));
+  if (missed.length) {
+    const redo = el("button", "secondary", `Redo mistakes (${missed.length})`);
+    redo.onclick = () => {
+      const byGroup = {};
+      for (const q of missed) (byGroup[q.group] ??= []).push(q);
+      const parts = Object.keys(byGroup).sort().flatMap(g =>
+        byGroup[g].sort((a, b) => partOf(a) - partOf(b) || (a.partLabel || "").localeCompare(b.partLabel || "") || a.id - b.id));
+      runQuiz(parts, `Redo mistakes (${missed.length})`);
+    };
+    row.append(redo);
+  }
+  list.append(el("label", null, "How many questions?"), nSel, row,
+    el("span", "meta", `${groupNames.length} questions available.`));
   wrap.append(list);
   view().replaceChildren(wrap);
   typeset();

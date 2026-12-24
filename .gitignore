@@ -22,3 +22,8 @@ tools/attach_figures.py
 
 # Wrangler local state / KV cache (contains answer blobs)
 .wrangler/
+
+node_modules/
+.playtest/
+
+tools/playtest.mjs
