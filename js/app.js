@@ -127,15 +127,20 @@ if (!isConfigured()) {
         () => signInWithGoogle().catch(e => alert(e.message)));
       return;
     }
-    try {
-      const member = await getDoc(doc(db, "members", email));
-      if (!member.exists()) {
-        gatePage("Not on the access list",
-          `${email} is signed in but not yet added. Ask the maintainer to add members/${email} in Firestore.`,
-          "Sign out", () => signOut(auth));
-        return;
-      }
-    } catch (e) { console.warn(e); }
+    // With ALLOWED_DOMAINS set (e.g. ["syss.edu.hk"]) every student on that
+    // domain passes here. With no domain restriction, fall back to requiring
+    // an explicit members/{email} doc in Firestore.
+    if (!ALLOWED_DOMAINS.length) {
+      try {
+        const member = await getDoc(doc(db, "members", email));
+        if (!member.exists()) {
+          gatePage("Not on the access list",
+            `${email} is signed in but not yet added. Ask the maintainer to add members/${email} in Firestore.`,
+            "Sign out", () => signOut(auth));
+          return;
+        }
+      } catch (e) { console.warn(e); }
+    }
     startApp(u);
   });
 }
