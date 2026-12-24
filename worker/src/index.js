@@ -3,7 +3,9 @@
 // Firebase ID token, and returns verdicts for submitted picks only.
 const PROJECT_ID = "physicsdiablo";
 const ALLOWED_DOMAIN = "@syss.edu.hk";
-const CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs";
+// Firebase ID tokens are signed by securetoken@system.gserviceaccount.com,
+// NOT by the generic OAuth2 certs endpoint.
+const CERTS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 
 let certCache = null;
 async function getCerts(bust = false) {
