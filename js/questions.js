@@ -192,7 +192,8 @@ export const QUESTIONS = [
    "$1-E_B/(2E_C)$"
   ],
   "group": "2020-P3",
-  "part": 3
+  "part": 3,
+  "partLabel": "(3)(i)"
  },
  {
   "id": 36,
@@ -293,7 +294,8 @@ export const QUESTIONS = [
   "contextImages": [
    "assets/cpho2020-p8-img1.png",
    "assets/cpho2020-p8-img2.png"
-  ]
+  ],
+  "partLabel": "(1)(i)"
  },
  {
   "id": 40,
@@ -505,7 +507,8 @@ export const QUESTIONS = [
    "$\\frac{3(R/\\alpha)}{2}$",
    "$\\frac{\\sqrt2}{2R(2\\sqrt2\\alpha+1)}$",
    "$\\frac{3}{2R\\sqrt{\\alpha}}$"
-  ]
+  ],
+  "partLabel": "(2)(i)"
  },
  {
   "id": 50,
@@ -524,7 +527,8 @@ export const QUESTIONS = [
    "$I_0=-\\frac{\\pi D^2}{4LB_0}$",
    "$I_0=+\\frac{4L}{\\pi D^2B_0}$",
    "$I_0=-\\frac{\\pi D^2B_0}{8L}$"
-  ]
+  ],
+  "partLabel": "(2)(ii)"
  },
  {
   "id": 51,
@@ -543,7 +547,8 @@ export const QUESTIONS = [
    "$g_0=\\frac{8\\beta\\pi^2D^4B_0^2}{Lm}$",
    "$g_0=\\frac{\\beta\\pi^2D^4B_0^2}{16L}$",
    "$g_0=\\frac{\\beta D^4B_0^2}{16Lm}$"
-  ]
+  ],
+  "partLabel": "(2)(iii)"
  },
  {
   "id": 52,
@@ -643,7 +648,8 @@ export const QUESTIONS = [
    "$3.5\\times10^{3}\\ \\mathrm{K}$",
    "$580\\ \\mathrm{K}$",
    "$2.9\\times10^{4}\\ \\mathrm{K}$"
-  ]
+  ],
+  "partLabel": "(3)(iv)"
  },
  {
   "id": 57,
@@ -662,7 +668,8 @@ export const QUESTIONS = [
    "$8.0\\times10^{30}\\ \\mathrm{kg}$",
    "$6.67\\times10^{30}\\ \\mathrm{kg}$",
    "$3.0\\times10^{30}\\ \\mathrm{kg}$"
-  ]
+  ],
+  "partLabel": "(4)(i)"
  },
  {
   "id": 58,
@@ -827,7 +834,8 @@ export const QUESTIONS = [
    "$\\eta_{\\mathrm{Carnot}}=\\eta_{\\mathrm{Otto}}^2$",
    "incomparable (different working substances)",
    "$\\eta_{\\mathrm{Carnot}}=1-T_l/T_h=\\eta_{\\mathrm{Otto}}$"
-  ]
+  ],
+  "partLabel": "(3)(ii)"
  },
  {
   "id": 66,
@@ -848,7 +856,8 @@ export const QUESTIONS = [
    "$\\frac{fv_n}{c}(\\cos\\theta_1+\\cos\\theta_2)$",
    "$\\frac{2fv_n}{c}$",
    "$\\frac{2fv_n}{c}\\cos\\frac{\\alpha}{2}\\sin\\beta$"
-  ]
+  ],
+  "partLabel": "(2)(i)"
  },
  {
   "id": 67,
@@ -867,7 +876,8 @@ export const QUESTIONS = [
    "$d=2\\lambda\\sin(\\alpha/2)$",
    "$d=\\frac{\\lambda}{2\\sin(\\alpha/2)}$",
    "$d=\\frac{\\lambda}{\\alpha}$"
-  ]
+  ],
+  "partLabel": "(3)(i)"
  },
  {
   "id": 68,
@@ -986,7 +996,8 @@ export const QUESTIONS = [
    "$4.05^\\circ$",
    "$60.0^\\circ$",
    "$81.1^\\circ$"
-  ]
+  ],
+  "partLabel": "(1)(ii)"
  },
  {
   "id": 74,
@@ -1062,7 +1073,8 @@ export const QUESTIONS = [
    "$5.5\\times10^{3}$",
    "$16$",
    "$1.6\\times10^{2}$"
-  ]
+  ],
+  "partLabel": "(3)(ii)"
  },
  {
   "id": 78,
@@ -1081,7 +1093,8 @@ export const QUESTIONS = [
    "$2.4\\times10^{3}$ years",
    "$2.4\\times10^{7}$ years",
    "$2.4\\times10^{5}$ years"
-  ]
+  ],
+  "partLabel": "(4)(ii)"
  },
  {
   "id": 79,
@@ -1121,7 +1134,8 @@ export const QUESTIONS = [
    "$i(t)=kE_0^2\\sin(2\\pi\\Delta f_Dt)$",
    "$i(t)=2kE_0^2\\cos(2\\pi\\Delta f_Dt)$",
    "$i(t)=kE_0^2\\cos(4\\pi\\Delta f_Dt+\\phi_1-\\phi_2)$"
-  ]
+  ],
+  "partLabel": "(2)(ii)"
  },
  {
   "id": 81,
@@ -1140,7 +1154,8 @@ export const QUESTIONS = [
    "$f_D=\\frac{2fv_n}{cn}\\sin\\frac\\alpha2\\cos\\beta\\times n$",
    "$f_D=f\\sin\\frac\\alpha2$",
    "$f_D=\\frac{c}{2d\\sin(\\alpha/2)}$"
-  ]
+  ],
+  "partLabel": "(3)(ii)"
  },
  {
   "id": 82,
@@ -1192,7 +1207,8 @@ export const QUESTIONS = [
   "context": "The plates 1 and 2 of a parallel-plate capacitor both have area $S$; they are fixed horizontally and the distance between them is $d$. They are connected in the circuit shown in the figure; the electromotive force of the source is denoted by $U$. An uncharged thin conducting plate 3, of mass $m$, has the same size as the capacitor plates. Plate 3 lies flat directly on top of plate 2 and is in good electrical contact with plate 2. The whole system is placed in a vacuum chamber; the permittivity of vacuum is $\\varepsilon_0$. After the key $K$ is closed, plate 3 collides with plates 1 and 2 in turn and moves up and down repeatedly. Assume that the electric field between any two conducting plates may be regarded as uniform; that the resistance of the wires and the internal resistance of the source are small enough that the charging and discharging times can be neglected; that after plate 3 collides with plate 1 or plate 2 electrostatic equilibrium is reached immediately, in an extremely short time; and that all collisions are perfectly inelastic. The magnitude of the gravitational acceleration is $g$.",
   "contextImages": [
    "assets/cpho2018-p2-img1.png"
-  ]
+  ],
+  "partLabel": "(1)(i)"
  },
  {
   "id": 84,
@@ -1500,7 +1516,8 @@ export const QUESTIONS = [
    "$U_{\\min}=\\sqrt{\\frac{2md^2g}{\\varepsilon_0S}}$",
    "$U_{\\min}=\\sqrt{\\frac{md^2g}{\\varepsilon_0S}}$",
    "$U_{\\min}=\\sqrt{\\frac{2md^2g}{3\\varepsilon_0S}}$"
-  ]
+  ],
+  "partLabel": "(1)(ii)"
  },
  {
   "id": 100,

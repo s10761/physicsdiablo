@@ -61,7 +61,7 @@ function home() {
   const go = el("button", "action", "Start");
   go.onclick = () => {
     const pickedGroups = shuffle(groupNames).slice(0, Math.min(+nSel.value, groupNames.length));
-    const parts = pickedGroups.flatMap(g => groups[g].sort((a, b) => partOf(a) - partOf(b) || a.id - b.id));
+    const parts = pickedGroups.flatMap(g => groups[g].sort((a, b) => partOf(a) - partOf(b) || (a.partLabel || "").localeCompare(b.partLabel || "") || a.id - b.id));
     runQuiz(parts, `PhysicsDiablo questions: ${pickedGroups.join(", ")}`);
   };
   list.append(el("label", null, "How many questions?"), nSel, el("div", "row"), go);
@@ -118,7 +118,7 @@ function runQuiz(qs, title) {
     }
     const card = el("article", "part-section");
     cardEls.push(card);
-    const label = el("p", "part-label", `(${partOfQ(q)})`);
+    const label = el("p", "part-label", q.partLabel || `(${partOfQ(q)})`);
     card.append(label, el("h3", null, q.q));
     sheet.append(card);
     if (q.image) {
