@@ -36,39 +36,48 @@ async function verifyFirebaseToken(token) {
   return payload;
 }
 
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Max-Age": "86400",
+};
+const json = (data, status = 200) => Response.json(data, { status, headers: CORS });
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (request.method === "GET" && url.pathname === "/") {
-      return Response.json({ ok: true, service: "physicsdiablo-marking" });
+      return json({ ok: true, service: "physicsdiablo-marking" });
     }
     if (request.method !== "POST" || url.pathname !== "/submit") {
-      return Response.json({ error: "not found" }, { status: 404 });
+      return json({ error: "not found" }, 404);
     }
     const auth = request.headers.get("Authorization") || "";
-    if (!auth.startsWith("Bearer ")) return Response.json({ error: "sign in required" }, { status: 401 });
+    if (!auth.startsWith("Bearer ")) return json({ error: "sign in required" }, { status: 401 });
     let user;
     try { user = await verifyFirebaseToken(auth.slice(7)); }
-    catch (e) { return Response.json({ error: "invalid token: " + e.message }, { status: 401 }); }
+    catch (e) { return json({ error: "invalid token: " + e.message }, { status: 401 }); }
 
     let body;
-    try { body = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
+    try { body = await request.json(); } catch { return json({ error: "bad json" }, { status: 400 }); }
     const picks = body?.picks;
     if (!Array.isArray(picks) || !picks.length || picks.length > 100) {
-      return Response.json({ error: "picks must be a non-empty array" }, { status: 400 });
+      return json({ error: "picks must be a non-empty array" }, { status: 400 });
     }
     const results = [];
     for (const p of picks) {
       const id = String(p?.id || "");
       const picked = p?.picked ?? null;
-      if (!id || !(picked === null || (Number.isInteger(picked) && picked >= 0 && picked <= 3))) {
-        return Response.json({ error: "bad pick" }, { status: 400 });
+      if (!id || !(picked === null || (Number.isInteger(picked) && picked >= 0 && picked <= 9))) {
+        return json({ error: "bad pick" }, { status: 400 });
       }
       const raw = await env.ANSWERKEYS.get(id);
-      if (!raw) return Response.json({ error: `unknown question ${id}` }, { status: 404 });
+      if (!raw) return json({ error: `unknown question ${id}` }, { status: 404 });
       const { answer, why } = JSON.parse(raw);
       results.push({ id, picked, correct: picked === answer, answer, why: why || "" });
     }
-    return Response.json({ results, email: user.email });
+    return json({ results, email: user.email });
   },
 };
