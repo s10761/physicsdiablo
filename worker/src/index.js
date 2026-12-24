@@ -55,26 +55,26 @@ export default {
       return json({ error: "not found" }, 404);
     }
     const auth = request.headers.get("Authorization") || "";
-    if (!auth.startsWith("Bearer ")) return json({ error: "sign in required" }, { status: 401 });
+    if (!auth.startsWith("Bearer ")) return json({ error: "sign in required" }, 401);
     let user;
     try { user = await verifyFirebaseToken(auth.slice(7)); }
-    catch (e) { return json({ error: "invalid token: " + e.message }, { status: 401 }); }
+    catch (e) { return json({ error: "invalid token: " + e.message }, 401); }
 
     let body;
-    try { body = await request.json(); } catch { return json({ error: "bad json" }, { status: 400 }); }
+    try { body = await request.json(); } catch { return json({ error: "bad json" }, 400); }
     const picks = body?.picks;
     if (!Array.isArray(picks) || !picks.length || picks.length > 100) {
-      return json({ error: "picks must be a non-empty array" }, { status: 400 });
+      return json({ error: "picks must be a non-empty array" }, 400);
     }
     const results = [];
     for (const p of picks) {
       const id = String(p?.id || "");
       const picked = p?.picked ?? null;
       if (!id || !(picked === null || (Number.isInteger(picked) && picked >= 0 && picked <= 9))) {
-        return json({ error: "bad pick" }, { status: 400 });
+        return json({ error: "bad pick" }, 400);
       }
       const raw = await env.ANSWERKEYS.get(id);
-      if (!raw) return json({ error: `unknown question ${id}` }, { status: 404 });
+      if (!raw) return json({ error: `unknown question ${id}` }, 404);
       const { answer, why } = JSON.parse(raw);
       results.push({ id, picked, correct: picked === answer, answer, why: why || "" });
     }
