@@ -2,12 +2,12 @@
 // web config: Firebase console → Project settings → Your apps → SDK setup.
 // Until you do, the site shows a setup notice instead of crashing.
 export const firebaseConfig = {
-  apiKey: "REPLACE_WITH_YOURS",
-  authDomain: "REPLACE_WITH_YOURS.firebaseapp.com",
-  projectId: "REPLACE_WITH_YOURS",
-  storageBucket: "REPLACE_WITH_YOURS.firebasestorage.app",
-  messagingSenderId: "REPLACE_WITH_YOURS",
-  appId: "REPLACE_WITH_YOURS",
+  apiKey: "AIzaSyB2Eyq8rom8jo5HritMefAda2W3gYnrMt8",
+  authDomain: "physicsdiablo.firebaseapp.com",
+  projectId: "physicsdiablo",
+  storageBucket: "physicsdiablo.firebasestorage.app",
+  messagingSenderId: "1044701652851",
+  appId: "1:1044701652851:web:6622141bb4d199d59d8706",
 };
 
 // Optional: restrict who may use the site, e.g. ["syss.edu.hk"].
