@@ -71,11 +71,12 @@ function home() {
   if (missed.length) {
     const redo = el("button", "secondary", `Redo mistakes (${missed.length})`);
     redo.onclick = () => {
-      const byGroup = {};
-      for (const q of missed) (byGroup[q.group] ??= []).push(q);
-      const parts = Object.keys(byGroup).sort().flatMap(g =>
-        byGroup[g].sort((a, b) => partOf(a) - partOf(b) || (a.partLabel || "").localeCompare(b.partLabel || "") || a.id - b.id));
-      runQuiz(parts, `Redo mistakes (${missed.length})`);
+      // Redo whole questions, not isolated subparts: full official context,
+      // figures and the buildup parts are needed to actually solve them.
+      const groupsWithMistakes = [...new Set(missed.map(q => q.group))].sort();
+      const parts = groupsWithMistakes.flatMap(g =>
+        groups[g].sort((a, b) => partOf(a) - partOf(b) || (a.partLabel || "").localeCompare(b.partLabel || "") || a.id - b.id));
+      runQuiz(parts, `Redo mistakes — full questions (${groupsWithMistakes.join(", ")})`);
     };
     row.append(redo);
   }
