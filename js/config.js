@@ -14,5 +14,10 @@ export const firebaseConfig = {
 // Leave empty [] to allow any signed-in Google account.
 export const ALLOWED_DOMAINS = ["syss.edu.hk"];
 
+// Cloudflare marking worker (worker/). When set to the deployed
+// workers.dev URL, marking happens server-side there; while empty,
+// submitAnswers falls back to the bundled local bank (dev only).
+export const MARKING_WORKER_URL = "https://physicsdiablo-marking.s10761.workers.dev/submit";
+
 export const isConfigured = () =>
   firebaseConfig.apiKey !== "REPLACE_WITH_YOURS" && firebaseConfig.projectId !== "REPLACE_WITH_YOURS";

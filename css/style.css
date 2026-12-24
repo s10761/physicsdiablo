@@ -17,3 +17,85 @@ select,input{font:inherit;padding:8px;border:1px solid var(--line);border-radius
 .option.wrong{border-color:var(--bad);background:#fdecea}
 .meta{color:var(--muted);font-size:.9em}.explain{background:#eef3ff;border-radius:8px;padding:10px;margin-top:12px}
 .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.progress div{height:100%;background:var(--accent)}
+/* fancy quiz polish (local dev) */
+body{background:linear-gradient(180deg,#eaf0ff 0,var(--bg) 320px) fixed}
+header h1{font-size:2rem;letter-spacing:-.02em}
+.card{border-radius:18px;box-shadow:0 10px 30px rgba(23,35,59,.10),0 2px 6px rgba(23,35,59,.06);border:1px solid rgba(215,222,233,.9);animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.options{display:grid;gap:10px;margin-top:14px}
+.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0;padding:13px 16px;border-radius:14px;transition:transform .08s ease,border-color .15s,background .15s,box-shadow .15s}
+.option:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(36,86,200,.14)}
+.option:active{transform:scale(.99)}
+.option .key{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#e8eefc;color:var(--accent);font-weight:800;border:1px solid var(--line)}
+.option.selected{border-color:var(--accent);background:#e8eefc;box-shadow:0 6px 16px rgba(36,86,200,.18)}
+.option.selected .key{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.action{padding:11px 22px;border-radius:12px;font-weight:700;box-shadow:0 6px 16px rgba(36,86,200,.25)}
+button.action:disabled{box-shadow:none}
+.progress{height:10px}.progress div{background:linear-gradient(90deg,#2456c8,#5b8cff);transition:width .3s ease}
+.hint{margin:10px 2px 0;font-size:.82em}
+.result-line{text-align:center;font-weight:600}
+h2{text-align:center}.card h2:first-child{margin-bottom:2px}
+/* scroll-style quiz */
+.qcard h3{margin:6px 0 4px;font-size:1.08rem}
+.qcard .option:disabled{cursor:default;opacity:1;transform:none}
+.qcard .option.right{border-color:var(--ok);background:#e6f4ec}
+.qcard .option.right .key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.qcard .option.wrong{border-color:var(--bad);background:#fdecea}
+.qcard .option.wrong .key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.q-right{border-left:6px solid var(--ok)}
+.q-wrong{border-left:6px solid var(--bad)}
+.verdict .ok{color:var(--ok);font-weight:700}
+.verdict .badline{color:var(--bad);font-weight:700}
+.quiz-head{position:sticky;top:8px;z-index:5}
+.submit-bar{position:sticky;bottom:8px;display:flex;gap:10px;flex-wrap:wrap;z-index:5}
+/* question figures + picture options */
+.figure{margin:10px 0;text-align:center}
+.figure img{max-width:min(100%,520px);height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px}
+.figure figcaption{margin-top:6px}
+.opt-img{max-width:180px;max-height:120px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;padding:4px}
+.option:has(.opt-img){flex-wrap:wrap}
+/* Authentic CPhO paper font: Latin Modern Roman (the TeX/Computer Modern
+   text face used in the official PDFs), self-hosted. */
+@font-face{font-family:"Latin Modern Roman";src:url("assets/fonts/TypoPRO-LatinModernRoman-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url("assets/fonts/TypoPRO-LatinModernRoman-Italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url("assets/fonts/TypoPRO-LatinModernRoman-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+/* serious CPhO exam-paper style (overrides the playful defaults above) */
+body{background:#f7f5f0;font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif}
+header h1{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif;font-weight:600;letter-spacing:0}
+.card{border-radius:4px;box-shadow:none;border:1px solid #c9c2b4;background:#fff}
+.qcard h3,.qcard{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif}
+.qcard{font-size:17.5px;line-height:1.65;text-align:justify}
+.qcard h3{font-size:18px;font-weight:600;text-align:left}
+.option{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif;font-size:16.5px;border-radius:4px;background:#fff}
+.option:hover{transform:none;box-shadow:none;background:#f4f1ea}
+.option .key{border-radius:3px;background:#fff;color:#17233b;font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif}
+.option.selected{box-shadow:none}
+button.action{border-radius:4px;box-shadow:none}
+.explain,.verdict p{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif}
+.meta{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman","SimSun","Noto Serif SC",serif}
+/* crisp MathJax: no transforms/animations anywhere near the math types (fixes blur) */
+.card,.qcard,.option,.option:hover,.quiz-head,.submit-bar{animation:none!important;transform:none!important;transition:none!important}
+body{background:#f7f5f0}
+/* one-whole-question grouping inside a run */
+.lq-banner{background:#17233b;color:#fff;border-radius:6px;padding:12px 16px;margin:22px 0 4px;display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.lq-banner-title{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman",serif;font-size:18px;font-weight:700;letter-spacing:.02em}
+.lq-banner .meta{color:#b9c4d8}
+.qcard{border-left:4px solid #b6ab8f}
+/* exam-booklet sheets (still one endless scroll, by design / homage) */
+.sheet{background:#fff;border:1px solid #b9b2a2;box-shadow:0 10px 28px rgba(23,35,59,.13);border-radius:3px;margin:26px 0;padding:26px 30px 18px}
+.sheet-head{text-align:center;border-bottom:2px solid #17233b;padding-bottom:12px;margin-bottom:8px}
+.sheet-mast{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman",serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5b6b82}
+.sheet-title{font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman",serif;font-size:22px;font-weight:700;margin:4px 0 2px}
+.sheet-figs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:8px 0}
+.sheet-figs .figure{margin:0;flex:1 1 240px}
+.sheet-figs img{max-width:100%;max-height:320px;object-fit:contain}
+.lq-context{white-space:pre-wrap;font-family:"Latin Modern Roman","STIX Two Text",Tinos,"Times New Roman",serif;font-size:15.5px;line-height:1.6;text-align:justify;border-top:1px solid #ddd6c6;border-bottom:1px solid #ddd6c6;padding:10px 4px;margin:10px 0 2px;color:#26334d}
+.part-section{border-top:1px solid #ddd6c6;padding:14px 2px 10px}
+.part-section:first-of-type{border-top:none}
+.part-label{font-weight:700;font-size:18px;margin:0;color:#8a2a44}
+.part-section h3{margin-top:2px}
+.part-section .options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.part-section .options{grid-template-columns:1fr}.sheet{padding:18px 14px}}
+.intro{background:#fdf6f8;border:1px solid #e5c3cf;text-align:center}
+.intro h2{color:#8a2a44}
+.intro p{text-align:left}

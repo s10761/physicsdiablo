@@ -1,0 +1,74 @@
+// PhysicsDiablo marking worker (Cloudflare, free tier).
+// Holds answer keys in KV (server-side only), verifies the student's
+// Firebase ID token, and returns verdicts for submitted picks only.
+const PROJECT_ID = "physicsdiablo";
+const ALLOWED_DOMAIN = "@syss.edu.hk";
+const CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs";
+
+let certCache = null;
+async function getCerts() {
+  if (certCache && certCache.expires > Date.now()) return certCache.keys;
+  const res = await fetch(CERTS_URL);
+  if (!res.ok) throw new Error("cert fetch failed");
+  const keys = (await res.json()).keys || [];
+  const maxAge = parseInt(res.headers.get("cache-control")?.match(/max-age=(\d+)/)?.[1] || "3600", 10);
+  certCache = { keys, expires: Date.now() + maxAge * 1000 };
+  return keys;
+}
+
+const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+const decodePart = (s) => JSON.parse(new TextDecoder().decode(b64url(s)));
+
+async function verifyFirebaseToken(token) {
+  const parts = token.split(".");
+  if (parts.length !== 3) throw new Error("bad token");
+  const header = decodePart(parts[0]), payload = decodePart(parts[1]);
+  const key = (await getCerts()).find((k) => k.kid === header.kid);
+  if (!key) throw new Error("unknown kid");
+  const cryptoKey = await crypto.subtle.importKey("JWK", key, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", cryptoKey, b64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  if (!ok) throw new Error("bad signature");
+  const now = Math.floor(Date.now() / 1000);
+  if (payload.aud !== PROJECT_ID) throw new Error("bad audience");
+  if (payload.iss !== `https://securetoken.google.com/${PROJECT_ID}`) throw new Error("bad issuer");
+  if (!payload.exp || payload.exp < now) throw new Error("expired");
+  if (!payload.email_verified || !(payload.email || "").toLowerCase().endsWith(ALLOWED_DOMAIN)) throw new Error("not a verified SYSS student");
+  return payload;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/") {
+      return Response.json({ ok: true, service: "physicsdiablo-marking" });
+    }
+    if (request.method !== "POST" || url.pathname !== "/submit") {
+      return Response.json({ error: "not found" }, { status: 404 });
+    }
+    const auth = request.headers.get("Authorization") || "";
+    if (!auth.startsWith("Bearer ")) return Response.json({ error: "sign in required" }, { status: 401 });
+    let user;
+    try { user = await verifyFirebaseToken(auth.slice(7)); }
+    catch (e) { return Response.json({ error: "invalid token: " + e.message }, { status: 401 }); }
+
+    let body;
+    try { body = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
+    const picks = body?.picks;
+    if (!Array.isArray(picks) || !picks.length || picks.length > 100) {
+      return Response.json({ error: "picks must be a non-empty array" }, { status: 400 });
+    }
+    const results = [];
+    for (const p of picks) {
+      const id = String(p?.id || "");
+      const picked = p?.picked ?? null;
+      if (!id || !(picked === null || (Number.isInteger(picked) && picked >= 0 && picked <= 3))) {
+        return Response.json({ error: "bad pick" }, { status: 400 });
+      }
+      const raw = await env.ANSWERKEYS.get(id);
+      if (!raw) return Response.json({ error: `unknown question ${id}` }, { status: 404 });
+      const { answer, why } = JSON.parse(raw);
+      results.push({ id, picked, correct: picked === answer, answer, why: why || "" });
+    }
+    return Response.json({ results, email: user.email });
+  },
+};

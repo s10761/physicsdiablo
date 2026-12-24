@@ -1,0 +1,9 @@
+name = "physicsdiablo-marking"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Create with: npx wrangler kv namespace create ANSWERKEYS
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "ANSWERKEYS"
+id = "951551c7a9ba4fba9b3217089c8786cf"

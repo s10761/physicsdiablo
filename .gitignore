@@ -3,3 +3,22 @@
 firebase-debug.log
 .env
 node_modules/
+
+# Answer keys for Cloudflare KV seed — never commit
+worker/keys.json
+
+# Agent handoff — local only, never publish
+AGENTS.md
+CLAUDE.md
+
+# Official CPhO PDFs & extracted text (copyright; local working copies)
+papers/
+
+# Answer-key dumps & one-off build scripts (never commit to public repo)
+diablo-all.json
+tools/complete*.py
+tools/fix2018p4.py
+tools/attach_figures.py
+
+# Wrangler local state / KV cache (contains answer blobs)
+.wrangler/
