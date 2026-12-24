@@ -33,7 +33,7 @@ async function verifyFirebaseToken(token, retry = true) {
     key = (await getCerts(true)).find((k) => k.kid === header.kid);
   }
   if (!key) throw new Error("unknown kid");
-  const cryptoKey = await crypto.subtle.importKey("JWK", key, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const cryptoKey = await crypto.subtle.importKey("jwk", key, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", cryptoKey, b64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
   if (!ok) throw new Error("bad signature");
   const now = Math.floor(Date.now() / 1000);
