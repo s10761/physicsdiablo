@@ -1,0 +1,21 @@
+// Original sample bank written for this site (add your own here).
+export const QUESTIONS = [
+ {id:1,topic:"Mechanics",q:"A car accelerates from rest at 2 m/s² for 5 s. How far does it travel?",options:["5 m","10 m","25 m","50 m"],answer:2,why:"s = ½at² = ½ × 2 × 5² = 25 m."},
+ {id:2,topic:"Mechanics",q:"What is the momentum of a 2 kg ball moving at 3 m/s?",options:["1.5 kg·m/s","3 kg·m/s","6 kg·m/s","12 kg·m/s"],answer:2,why:"p = mv = 2 × 3 = 6 kg·m/s."},
+ {id:3,topic:"Mechanics",q:"A force of 10 N acts on a 2 kg mass. Its acceleration is…",options:["2 m/s²","5 m/s²","10 m/s²","20 m/s²"],answer:1,why:"a = F/m = 10/2 = 5 m/s²."},
+ {id:4,topic:"Mechanics",q:"Which energy store increases when a ball is lifted?",options:["Kinetic","Gravitational potential","Chemical","Elastic"],answer:1,why:"Lifting against gravity raises its gravitational potential energy."},
+ {id:5,topic:"Electricity",q:"A 12 V battery drives 2 A through a resistor. Its resistance is…",options:["3 Ω","6 Ω","12 Ω","24 Ω"],answer:1,why:"R = V/I = 12/2 = 6 Ω."},
+ {id:6,topic:"Electricity",q:"Electrical power dissipated by a 12 V, 2 A load is…",options:["6 W","12 W","24 W","48 W"],answer:2,why:"P = VI = 12 × 2 = 24 W."},
+ {id:7,topic:"Electricity",q:"Two 6 Ω resistors in parallel have combined resistance…",options:["3 Ω","6 Ω","12 Ω","0 Ω"],answer:0,why:"1/R = 1/6 + 1/6, so R = 3 Ω."},
+ {id:8,topic:"Electricity",q:"20 C of charge flows in 4 s. The current is…",options:["0.2 A","4 A","5 A","80 A"],answer:2,why:"I = Q/t = 20/4 = 5 A."},
+ {id:9,topic:"Waves",q:"A wave has wavelength 0.5 m and frequency 4 Hz. Its speed is…",options:["0.125 m/s","2 m/s","4.5 m/s","8 m/s"],answer:1,why:"v = fλ = 4 × 0.5 = 2 m/s."},
+ {id:10,topic:"Waves",q:"Which wave needs a medium to travel?",options:["Light","Sound","Radio","X-ray"],answer:1,why:"Sound is mechanical and needs particles to oscillate."},
+ {id:11,topic:"Waves",q:"The period of a 50 Hz mains wave is…",options:["0.02 s","0.2 s","2 s","50 s"],answer:0,why:"T = 1/f = 1/50 = 0.02 s."},
+ {id:12,topic:"Waves",q:"A lens makes parallel rays converge. It is a…",options:["Diverging lens","Concave lens","Convex lens","Flat mirror"],answer:2,why:"A convex (converging) lens brings parallel rays together."},
+ {id:13,topic:"Heat",q:"1 kg of water (c = 4200 J/kg·°C) warmed by 10 °C needs…",options:["420 J","4200 J","42000 J","420000 J"],answer:2,why:"Q = mcΔθ = 1 × 4200 × 10 = 42000 J."},
+ {id:14,topic:"Heat",q:"Good conductors of heat are generally…",options:["Wood","Plastic","Metals","Foam"],answer:2,why:"Free electrons in metals carry thermal energy well."},
+ {id:15,topic:"Heat",q:"During boiling at constant pressure, temperature…",options:["Rises fast","Falls","Stays constant","Doubles"],answer:2,why:"Energy breaks intermolecular bonds instead of raising temperature."},
+ {id:16,topic:"Radioactivity",q:"After 3 half-lives, activity falls to…",options:["1/2 of original","1/3 of original","1/8 of original","1/6 of original"],answer:2,why:"Each half-life halves it: (½)³ = 1/8."},
+ {id:17,topic:"Radioactivity",q:"Alpha radiation is stopped by…",options:["Several metres of air","Thin paper","1 cm of lead","Nothing"],answer:1,why:"Alpha particles are large and weakly penetrating."},
+ {id:18,topic:"Radioactivity",q:"In beta-minus decay, a neutron becomes a…",options:["Proton + electron","Proton + positron","Two neutrons","Helium nucleus"],answer:0,why:"n → p + e⁻ + antineutrino."},
+];

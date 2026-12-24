@@ -1,0 +1,5 @@
+# Never commit Firebase service-account keys or local secrets
+*-firebase-adminsdk-*.json
+firebase-debug.log
+.env
+node_modules/
