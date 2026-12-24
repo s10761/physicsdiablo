@@ -6,13 +6,14 @@ const ALLOWED_DOMAIN = "@syss.edu.hk";
 const CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs";
 
 let certCache = null;
-async function getCerts() {
-  if (certCache && certCache.expires > Date.now()) return certCache.keys;
-  const res = await fetch(CERTS_URL);
+async function getCerts(bust = false) {
+  if (!bust && certCache && certCache.expires > Date.now()) return certCache.keys;
+  const url = bust ? `${CERTS_URL}?t=${Date.now()}` : CERTS_URL;
+  const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error("cert fetch failed");
   const keys = (await res.json()).keys || [];
-  const maxAge = parseInt(res.headers.get("cache-control")?.match(/max-age=(\d+)/)?.[1] || "3600", 10);
-  certCache = { keys, expires: Date.now() + maxAge * 1000 };
+  // Short TTL: Google rotates keys without waiting for old cache-control.
+  certCache = { keys, expires: Date.now() + 60 * 1000 };
   return keys;
 }
 
@@ -25,10 +26,9 @@ async function verifyFirebaseToken(token, retry = true) {
   const header = decodePart(parts[0]), payload = decodePart(parts[1]);
   let key = (await getCerts()).find((k) => k.kid === header.kid);
   if (!key && retry) {
-    // Google rotates signing keys: a stale JWKS cache causes "unknown kid".
-    // Invalidate and refetch once before rejecting.
+    // Google rotates signing keys: bypass cache and refetch once.
     certCache = null;
-    return verifyFirebaseToken(token, false);
+    key = (await getCerts(true)).find((k) => k.kid === header.kid);
   }
   if (!key) throw new Error("unknown kid");
   const cryptoKey = await crypto.subtle.importKey("JWK", key, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);

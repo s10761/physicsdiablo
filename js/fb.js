@@ -19,15 +19,22 @@ export async function signInWithGoogle() {
 export { signOut, onAuthStateChanged, doc, getDoc, collection, getDocs };
 export const callSubmitAnswers = async (picks) => {
   if (MARKING_WORKER_URL) {
-    const token = await auth.currentUser.getIdToken();
-    const res = await fetch(MARKING_WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ picks }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `marking worker HTTP ${res.status}`);
-    return data;
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      // Force-refresh the ID token: an old token may be signed by a retired kid.
+      const token = await auth.currentUser.getIdToken(true);
+      const res = await fetch(MARKING_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ picks }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) return data;
+      lastErr = new Error(data.error || `marking worker HTTP ${res.status}`);
+      if (attempt === 0 && String(lastErr.message).includes("invalid token")) continue;
+      throw lastErr;
+    }
+    throw lastErr;
   }
   return (await httpsCallable(getFunctions(app, "asia-east2"), "submitAnswers")({ picks })).data;
 };
