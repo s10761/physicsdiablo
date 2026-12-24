@@ -1,18 +1,11 @@
-// Diablo bank: ONLY real CPhO problems (no invented filler questions).
-// Figures are EXTRACTED from the official PDFs with PyMuPDF — never drawn.
-// Text/options/why/context may contain LaTeX ($...$), rendered by MathJax.
-// Sources: official English translations (Chinese Physical Society):
-//   2018: olimpicos.net/files/cpho-f/CPhO_2018_Q1.pdf (+ _S1 solutions)
-//   2019: olimpicos.net/files/cpho-f/CPhO_2019_Q1.pdf (+ _S1 solutions)
-//   2020: olimpicos.net/files/cpho-f/CPhO_2020_Q1.pdf (+ _S1 solutions)
-// Every LQ sheet opens with the problem's full official preamble (context
-// field on first part, typeset in LaTeX; all givens/constants/given
-// formulas, only translator-noted typos corrected) plus all extracted paper
-// figures (contextImages) before its subparts.
-// TRUE-DIABLO CHAINS: questions with group+part form a full long question.
-// Parts appear in order on one scroll page; each part depends on the ones
-// before it, but NO part's answer is revealed until the whole chain is
-// submitted. Ungrouped questions are standalone dependent fragments.
+// PhysicsDiablo PUBLIC question bank — NO answer keys or solutions here!
+// Answers and explanations live only server-side (Firestore answerKeys +
+// Cloudflare KV), checked by the marking Worker after submission.
+// Figures EXTRACTED from official CPhO PDFs (never drawn); full official
+// preambles typeset in LaTeX (source of truth tools/contexts_latex.json).
+// Sources (official English translations, Chinese Physical Society):
+//   2018/2019/2020 CPhO Finals problems & solutions via olimpicos.net
+// Every LQ carries group+part (all official subparts), context, contextImages.
 export const QUESTIONS = [
  {
   "id": 26,
@@ -33,8 +26,6 @@ export const QUESTIONS = [
    "$2.14\\times10^{-4}\\,g/R_0$",
    "$1.71\\times10^{-2}\\,g/R_0$"
   ],
-  "answer": 4,
-  "why": "Official solution: at $\\theta=30^\\circ$, $J_P=\\frac{1244}{75}mR_0^2$, $\\omega^2=\\frac{15}{622}g/R_0$, and $\\alpha=\\frac{M'x_C\\cos30^\\circ(g+\\omega^2R_0)}{J_P}=\\frac{9555\\sqrt3}{773768}g/R_0\\approx2.14\\times10^{-2}\\,g/R_0$.",
   "group": "2019-P1",
   "part": 2
  },
@@ -56,8 +47,6 @@ export const QUESTIONS = [
    "zero for all $t>0$",
    "$V_0e^{+\\sigma_1t/(\\varepsilon_{r1}\\varepsilon_0)}$"
   ],
-  "answer": 2,
-  "why": "After disconnecting, two independent RC circuits decay with $R_iC_i=\\varepsilon_{ri}\\varepsilon_0/\\sigma_i$ from their steady-state shares of $V_0$; the film voltage is the sum of the two decaying terms (official eq. 24). Geometry cancels in each $RC$ product.",
   "group": "2019-P2",
   "part": 4
  },
@@ -80,8 +69,6 @@ export const QUESTIONS = [
    "$\\Delta g=\\frac{8\\varepsilon_0A}{m^2d^2}V_C\\Delta V$",
    "$\\frac{8\\pi\\varepsilon_0A}{md^2}V_C\\Delta V$"
   ],
-  "answer": 1,
-  "why": "Plate attraction difference at centre spacing $d/2$: $F=\\frac12\\varepsilon_0A[(V_C+\\Delta V)^2-(V_C-\\Delta V)^2]/(d/2)^2\\cdot\\frac14\\cdots=\\frac{8\\varepsilon_0A}{d^2}V_C\\Delta V$; equating to $m\\Delta g$ gives $\\Delta g=\\frac{8\\varepsilon_0A}{md^2}V_C\\Delta V$ (official eq. 21).",
   "group": "2019-P3",
   "part": 3
  },
@@ -101,8 +88,6 @@ export const QUESTIONS = [
    "$157.8\\ \\mathrm{J}$",
    "$63.2\\ \\mathrm{J}$"
   ],
-  "answer": 1,
-  "why": "Adiabatic work $W_1=\\nu C_V(T_1-T_0)=15.78\\ \\mathrm{J}$ plus isobaric-cooling work $W_2=-p_1(V_0-V_1)=6.32\\ \\mathrm{J}$; total $W=W_1+W_2=22.1\\ \\mathrm{J}$ (official eq. 21). $15.8$/$6.32$ alone are the single-process traps.",
   "group": "2019-P4",
   "part": 3
  },
@@ -124,8 +109,6 @@ export const QUESTIONS = [
    "$2.43\\ \\mathrm{mm}$",
    "$24.3\\ \\mathrm{mm}$"
   ],
-  "answer": 3,
-  "why": "Afocal expander magnification: $D_2=(f_2/|f_1|)D_1=(25.2/6.3)\\times1.5\\ \\mathrm{mm}=6.0\\ \\mathrm{mm}$; lens separation $|f_1|+f_2=31.5\\ \\mathrm{mm}$ (official eq. 3).",
   "group": "2019-P5",
   "part": 2
  },
@@ -145,8 +128,6 @@ export const QUESTIONS = [
    "$P_{2m}=P_m/4$",
    "$P_{2m}=e^{-U_0/k_BT}P_m$"
   ],
-  "answer": 6,
-  "why": "With $v_m=\\sqrt{2U_0/m}$ and $v_p=\\sqrt{2k_BT/m}$, $P=\\int_0^{\\sqrt{U_0/k_BT}}\\frac{4}{\\sqrt\\pi}x^2e^{-x^2}dx$ — $m$ cancels via $v_m/v_p=\\sqrt{U_0/k_BT}$. Hence $P_{2m}=P_m$ (official eq. 33), even though $v_m$ itself is mass-dependent.",
   "group": "2019-P5",
   "part": 7
  },
@@ -169,8 +150,6 @@ export const QUESTIONS = [
    "$1/1350$",
    "$1/100$"
   ],
-  "answer": 3,
-  "why": "Small-angle transit geometry gives $D_P/S_{SE}=\\frac{r_{VE}}{1-r_{VE}}\\cdot\\frac{2\\pi t_P}{1}\\left(\\frac1{T_V}-\\frac1{T_E}\\right)\\approx7.4\\times10^{-3}=1/135$ (official eq. 6), with $t_P=6.36\\ \\mathrm{h}$. $1/105$ is $\\Phi=D/S_{SE}$ (Sun angular size) — the next trap.",
   "group": "2019-P6",
   "part": 2
  },
@@ -190,8 +169,6 @@ export const QUESTIONS = [
    "$\\frac{1}{2}\\frac{R_0}{a}Q$",
    "$\\frac{R_0}{a^2}Q$"
   ],
-  "answer": 5,
-  "why": "Spherical image formula: image at $x'=R_0^2/a$ from centre with $Q_1'=-\\frac{R_0}{a}Q$; a second image $+\\frac{R_0}{a}Q$ sits at the centre for the ungrounded (charge-conserving) sphere, magnitude $\\frac{R_0}{a}Q$ (official eq. 1-2).",
   "group": "2020-P2",
   "part": 1,
   "context": "When two conducting spheres in an electric field are brought close together, the field between them is markedly enhanced. This problem explores that phenomenon. The permittivity of vacuum is $\\varepsilon_0$."
@@ -214,8 +191,6 @@ export const QUESTIONS = [
    "$(E_B-E_C)/E_C$",
    "$1-E_B/(2E_C)$"
   ],
-  "answer": 3,
-  "why": "$Q_1=E_B(p_B-p_A)$, $Q_2=E_C(p_B-p_A)$, so $\\eta=1-Q_2/Q_1=1-E_C/E_B$ (official eq. 12), the Otto form with gap ratio in place of volume ratio.",
   "group": "2020-P3",
   "part": 3
  },
@@ -238,8 +213,6 @@ export const QUESTIONS = [
    "$1.4\\ \\mathrm{MHz}$",
    "$700\\ \\mathrm{MHz}$"
   ],
-  "answer": 4,
-  "why": "Double Doppler: $\\Delta f=f\\frac{v_n}{c}(\\cos\\theta_1+\\cos\\theta_2)<2fv/c\\approx2(10^{14})(1)/(3\\times10^8)\\approx0.7\\ \\mathrm{MHz}$ (official eq. 4) — below a 5 MHz spectrometer resolution.",
   "group": "2020-P4",
   "part": 1,
   "context": "Since Yeh and Cummins observed in 1964 the Doppler shift of the light scattered by particles in a water flow, laser Doppler velocimetry has found wide application. In order to obtain a sufficient scattered-light intensity, tracer scattering particles of suitable size and concentration are usually spread in the fluid; when laser light falls on the moving particles it is scattered, and this gives information about the velocity of the particles (and of the fluid). Let the angle between the particle velocity $v$ and the vertical direction be $\\beta$.",
@@ -264,8 +237,6 @@ export const QUESTIONS = [
    "$\\frac{d}{c}\\cdot\\frac{f_p^2}{2f^2}\\left(1\\pm\\frac{2f}{f_B}\\right)$",
    "$\\frac{d}{c}\\cdot\\frac{f_p^2}{2f^2}e^{\\pm2f_B/f}$"
   ],
-  "answer": 0,
-  "why": "Group velocity expansion gives $\\Delta t_\\mp=\\frac{d}{c}\\frac{f_p^2}{2f^2}\\left(1\\pm\\frac{2f_B}{f}\\right)=\\frac{e^2n_ed}{8\\pi^2\\varepsilon_0m_ef^2c}\\left(1\\pm\\frac{eB}{\\pi m_ef}\\right)$ (official eq. 13) — the classic $f^{-2}$ dispersion delay.",
   "group": "2020-P5",
   "part": 3
  },
@@ -288,8 +259,6 @@ export const QUESTIONS = [
    "$22.9\\ \\mathrm{ns}$",
    "$400\\ \\mathrm{ns}$"
   ],
-  "answer": 7,
-  "why": "$P=6.735\\ \\mathrm{GeV}/c$, $\\bar P_p\\approx1.684\\ \\mathrm{GeV}/c$, $\\bar v_p=\\bar P_pc^2/\\sqrt{\\bar P_p^2c^2+m_p^2c^4}\\approx0.873c$, so $t=l/\\bar v_p\\approx45.8\\ \\mathrm{ns}$ (official eq. 4), vs $\\approx40\\ \\mathrm{ns}$ for the accompanying pions.",
   "group": "2020-P6",
   "part": 1,
   "context": "Antiparticles were first predicted by Dirac’s theory. In 1932 Anderson, while studying cosmic rays, discovered the antiparticle of the electron — the positron. Since then antiprotons and other antiparticles have been discovered one after another. Bombarding a stationary proton target with a high-energy proton beam of single-particle energy $6.8\\ \\mathrm{GeV}$ can produce antiprotons; the reaction is $p+p\\to p+p+p+\\bar p$, followed by $\\bar p\\to\\pi^-+\\cdots$. The annihilation of protons and antiprotons can produce $\\pi^-$-mesons, so the antiproton beam is accompanied by a large number of $\\pi^-$-mesons as well. Figure 6a is a schematic diagram of the experimental apparatus used to detect antiprotons. The antiproton $\\bar p$ and $\\pi^-$-meson beams pass in turn through the scintillation counters $S_1$, $S_2$ and $S_3$; $S_1$ and $S_2$ are a distance $l=12\\ \\mathrm{m}$ apart. Between $S_2$ and $S_3$ are placed the Cherenkov counters $C_1$ and $C_2$. A Cherenkov counter determines the speed of a charged particle by detecting Cherenkov radiation — the electromagnetic radiation excited when a charged particle moves in a medium faster than the speed of light in that medium. $C_1$ registers only the faster $\\pi^-$-mesons and $C_2$ only the slower antiprotons. The role of $S_3$ in the experiment is to check whether the preceding counting result is genuine.",
@@ -318,8 +287,6 @@ export const QUESTIONS = [
    "$+0.656R$",
    "$-0.0118R$"
   ],
-  "answer": 0,
-  "why": "Solid-minus-hollow COM: $x_C=\\frac{3(5-3\\sqrt3)}{5}R\\approx-0.118R$ (official eq. 4) — negative (away from $O'$), which is why the empty vessel tilts and adding water moves the COM to restore upright balance.",
   "group": "2020-P7",
   "part": 1,
   "context": "According to the “You Zuo” chapter of the Xunzi, Confucius visited the temple of Duke Huan of Lu, where there was a qi (欹, read qī) vessel. Of the qi vessel it is said: “empty, it tilts; half full, it stands upright; brimful, it topples.” A real suspended qi vessel is shown in Fig. 7a: when the vessel is empty the body tilts; when the water poured in is moderate the body stands upright; when too much water is poured in the body overturns. Figure 7b is a front sectional view of the suspended qi vessel. The whole outer profile of the qi vessel is a surface of revolution about the $Z$ axis; the $Z'$ axis is the symmetry axis of the inner bore. The radii of the hemispherical shells of the inner wall and of the outer wall of the vessel are $R_1=R$ and $R_2=\\sqrt3\\,R$, and the centres $O$ and $O'$ of the two hemispheres both lie on the $X$ axis. The $Z'$ axis and the $Z$ axis are a distance $t=3R/10$ apart, and the length of the cylindrical part of the qi vessel is $l=2R$. The straight line containing the pair of suspension points of the qi vessel meets the $XOZ$ plane at the point $Q$, whose coordinates are $(x_Q=-R/10,\\ z_Q=2\\sqrt3 R/11)$. The material of the qi vessel is uniform and its density $\\rho_1$ is 3 times the density $\\rho_2$ of water. Neglect friction.",
@@ -349,8 +316,6 @@ export const QUESTIONS = [
    "$9.43\\times10^{-2}\\,g/R_0$",
    "$2.36\\times10^{-4}\\,g/R_0$"
   ],
-  "answer": 7,
-  "why": "Official solution: $J_P$ about the contact axis at release $=\\frac{1274}{75}mR_0^2$, COM offset $x_C=R_0/25$, so $\\alpha_0=M'gx_C/J_P=15g/(637R_0)\\approx2.36\\times10^{-2}\\,g/R_0$.",
   "context": "Every new model of car must pass destructive testing before it leaves the factory. In one car test, one of the three spokes of a car wheel was knocked off; the cross section of the wheel is shown in the figure. The wheel may be regarded as made of a wheel disc with inner and outer radii $R_1=\\frac{4}{5}R_0$ and $R_0$, together with two spokes (assume that the disc may be treated as a uniform annular disc and each spoke as a uniform thin rod; each spoke has mass $m$, and the mass of the disc is $M=8m$). The wheel is released from rest at the position shown in figure a; at the moment of release, the bisector of the angle spanned by the two spokes is exactly horizontal. After the release the wheel rolls without slipping on the horizontal ground. Find",
   "contextImages": [
    "assets/cpho2019-p1-img1.png"
@@ -374,8 +339,6 @@ export const QUESTIONS = [
    "$1.76\\ \\mathrm{g}$",
    "$0.176\\ \\mathrm{g}$"
   ],
-  "answer": 5,
-  "why": "After isobaric cooling to $T_0=288\\ \\mathrm{K}$ at $p_1$: $m=p_1V_0M/(RT_0)\\approx7.03\\times10^{-4}\\ \\mathrm{kg}=0.703\\ \\mathrm{g}$.",
   "context": "A car is powered by the combustion of the air in the engine cylinder with petrol; the output power of the engine is proportional to the mass of air that enters the cylinder. To raise the power, many cars are fitted with a turbocharger, which compresses the air before it enters the engine cylinder in order to increase the density of the air; to increase the air density still further, the air is also passed through an intercooler, so that it enters the cylinder after its temperature has been lowered. In a typical device the initial pressure of the air entering the turbocharger is one atmosphere, $p_0=1.01\\times10^5\\ \\mathrm{Pa}$, and its temperature is $T_0=15^\\circ\\mathrm{C}$. After the turbocharger the air is compressed adiabatically to $p_1=1.45\\times10^5\\ \\mathrm{Pa}$; then it passes through the intercooler, where it is cooled isobarically back to the initial temperature $T_0$ and fills the cylinder. Assume that air is an ideal gas. The volume of the cylinder is $V_0=400\\ \\mathrm{cm^3}$, the molar mass of air is $M=29.0\\ \\mathrm{g\\,mol^{-1}}$, the ratio of the molar heat capacities is $\\gamma=7/5$, and the universal gas constant is $R=8.31\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}$."
  },
  {
@@ -395,9 +358,7 @@ export const QUESTIONS = [
    "$0.550\\ \\mathrm{g}$",
    "$0.638\\times10^{-3}\\ \\mathrm{g}$",
    "$1.10\\ \\mathrm{g}$"
-  ],
-  "answer": 4,
-  "why": "Adiabatic: $T_1=T_0(p_1/p_0)^{(\\gamma-1)/\\gamma}=288(1.45/1.01)^{2/7}\\approx319\\ \\mathrm{K}$; $m=p_1V_0M/(RT_1)\\approx0.638\\ \\mathrm{g}$ — less than the intercooled $0.703\\ \\mathrm{g}$ from part (1), whose value you had to derive yourself."
+  ]
  },
  {
   "id": 43,
@@ -417,8 +378,6 @@ export const QUESTIONS = [
    "$4.64$",
    "$0.0714$"
   ],
-  "answer": 1,
-  "why": "$v_{1,\\max}=\\frac{2m}{m+m_1}v_0$ for each target gives $m=\\frac{14v_N-v_H}{v_H-v_N}m_H=\\frac{14(4.7)-33}{33-4.7}m_H\\approx1.16\\,m_H$ (official eq. 5); then $v_0=\\frac{m+m_H}{2m}v_H\\approx3.07\\times10^7\\ \\mathrm{m/s}$ — Chadwick's neutron mass measurement.",
   "context": "China’s large scientific facility, the spallation neutron source, was completed and put into service in 2018; it has wide applications in many fields. Historically, Chadwick first confirmed the existence of the neutron and measured its mass in 1932. In 1939 Hahn and others found that bombarding uranium nuclei with neutrons makes them fission and release neutrons at the same time, which triggers a chain reaction. To make the chain reaction proceed in a sustained and controllable way, the neutrons released by the uranium nuclei can be moderated by elastic collisions. Neglect relativistic effects."
  },
  {
@@ -438,9 +397,7 @@ export const QUESTIONS = [
    "$10$",
    "$3$",
    "$30$"
-  ],
-  "answer": 3,
-  "why": "Iterating max-gain collisions: $V_n/v_0=1-a^n$ with $a=(m_N-m)/(m_N+m)\\approx0.847$. Setting $\\frac12m_NV_n^2=\\frac12mv_0^2$ gives $14(1-a^n)^2=1.16$, satisfied at $n=2$ (official eq. 12) — the moderator's first two hits do almost all the work."
+  ]
  },
  {
   "id": 45,
@@ -459,9 +416,7 @@ export const QUESTIONS = [
    "$k_BT/2\\pi$",
    "$\\sqrt{2}\\,k_BT$",
    "$k_BT/3$"
-  ],
-  "answer": 5,
-  "why": "Maximising $f(v)$: $v_p=\\sqrt{2k_BT/m}$, so $\\frac12mv_p^2=k_BT$ (official eq. 13) — note this is the energy *at* the most probable speed, distinct from both $\\frac12k_BT$ (most probable energy) and $\\frac32k_BT$ (mean energy)."
+  ]
  },
  {
   "id": 46,
@@ -484,8 +439,6 @@ export const QUESTIONS = [
    "$\\frac{V_0}{r[(\\sigma_2/\\sigma_1)\\theta_0+(\\pi-\\theta_0)]}$",
    "$\\frac{\\sigma_2V_0}{\\sigma_1r[\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)]}$"
   ],
-  "answer": 0,
-  "why": "Current continuity $\\sigma_1E_1=\\sigma_2E_2$ plus $E_1r\\theta_0+E_2r(\\pi-\\theta_0)=V_0$ gives $E_1=V_0/\\{r[\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)]\\}$ (official eq. 3) — option I is $E_2$, the region swap trap.",
   "context": "A half cylinder of length $l$, with inner radius $a$ and outer radius $b$, is made of two different lossy dielectrics. Their relative permittivities and conductivities are $\\varepsilon_{r1}$ and $\\sigma_1$ (in the region $0\\le\\varphi<\\theta_0$), and $\\varepsilon_{r2}$ and $\\sigma_2$ (in the region $\\theta_0<\\varphi\\le\\pi$). The cross section is shown in figure a. Metal films are deposited on the two bottom faces on the two sides of the half cylinder; a DC voltage $V_0$ is applied between the two metal films, and a steady state has been reached. The permittivity of vacuum is $\\varepsilon_0$; the relative permittivities of the two dielectrics are large and their conductivities are small. Neglect edge effects.",
   "contextImages": [
    "assets/cpho2019-p2-img1.png"
@@ -508,9 +461,7 @@ export const QUESTIONS = [
    "$\\frac{\\varepsilon_0(\\sigma_1/\\sigma_2-1)V_0l}{\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)}\\ln\\frac{a}{b}$",
    "$\\frac{(\\sigma_1/\\sigma_2-1)V_0l}{\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)}\\ln\\frac{b}{a}$",
    "$\\frac{\\varepsilon_0(\\sigma_1/\\sigma_2-1)V_0l}{\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)}\\cdot\\frac{b-a}{a}$"
-  ],
-  "answer": 1,
-  "why": "Interface charge density $\\varepsilon_0(E_2-E_1)$ integrated over $r\\in[a,b]$, length $l$: $Q=\\frac{\\varepsilon_0(\\sigma_1/\\sigma_2-1)V_0l}{\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)}\\ln\\frac{b}{a}$ (official eq. 8). Option H drops $\\varepsilon_0$ (units), C drops $l$."
+  ]
  },
  {
   "id": 48,
@@ -530,8 +481,6 @@ export const QUESTIONS = [
    "$-2.24\\times10^{-2}\\ \\mathrm{m/s^2}$",
    "$-5.6\\times10^{-5}\\ \\mathrm{m/s^2}$"
   ],
-  "answer": 3,
-  "why": "The lake replaces rock: $\\rho_E=3g_0/(4\\pi GR)\\approx5506\\ \\mathrm{kg/m^3}$, excess mass $\\Delta M=(\\rho_w-\\rho_E)\\cdot\\frac{4\\pi}{3}(10^4)^3\\approx-1.89\\times10^{16}\\ \\mathrm{kg}$, and by the shell theorem $\\Delta g=G\\Delta M/d^2\\approx-5.6\\times10^{-3}\\ \\mathrm{m/s^2}$ at $d=15\\ \\mathrm{km}$. $+1.24\\times10^{-3}$ forgets displaced rock.",
   "context": "Long-term high-precision observation of the small variations of the gravitational acceleration at the surface of the Earth, and of their distribution, with a superconducting gravimeter yields information about the internal structure of the Earth — mantle motion, mass distribution, solid tides, groundwater and mineral distribution — as well as external data such as ocean tides and climate change. A superconducting gravimeter has high sensitivity (down to $10^{-9}$ of the surface gravitational acceleration) and good stability, and is at present the gravity-observing device most widely used in the earth sciences. As the number of superconducting gravimeters distributed over the globe increases, and as observation networks and data sharing are established, new opportunities are provided for the development of the earth sciences and for precise tests of the law of gravitation. Answer the following questions about the gravity change caused by the distribution of groundwater and about the principle of the superconducting gravimeter.",
   "contextImages": [
    "assets/cpho2019-p4-img1.png",
@@ -556,9 +505,7 @@ export const QUESTIONS = [
    "$\\frac{3(R/\\alpha)}{2}$",
    "$\\frac{\\sqrt2}{2R(2\\sqrt2\\alpha+1)}$",
    "$\\frac{3}{2R\\sqrt{\\alpha}}$"
-  ],
-  "answer": 0,
-  "why": "Superposing both coils' axial fields and expanding to first order in $(z-R)$: $B_0=\\frac{\\mu_0Ni_0}{2R}\\left(\\alpha+\\frac{1}{2\\sqrt2}\\right)$ and $\\beta=\\frac{3}{2R(2\\sqrt2\\alpha+1)}$ (official eq. 10-11); option F drops the lower-coil $+1$ term."
+  ]
  },
  {
   "id": 50,
@@ -577,9 +524,7 @@ export const QUESTIONS = [
    "$I_0=-\\frac{\\pi D^2}{4LB_0}$",
    "$I_0=+\\frac{4L}{\\pi D^2B_0}$",
    "$I_0=-\\frac{\\pi D^2B_0}{8L}$"
-  ],
-  "answer": 1,
-  "why": "Zero resistance ⇒ flux frozen: $B_0\\pi(D/2)^2+LI_0=0$, so $I_0=-\\pi D^2B_0/(4L)$ (official eq. 14-15); the minus sign means the ring current opposes the coil current."
+  ]
  },
  {
   "id": 51,
@@ -598,9 +543,7 @@ export const QUESTIONS = [
    "$g_0=\\frac{8\\beta\\pi^2D^4B_0^2}{Lm}$",
    "$g_0=\\frac{\\beta\\pi^2D^4B_0^2}{16L}$",
    "$g_0=\\frac{\\beta D^4B_0^2}{16Lm}$"
-  ],
-  "answer": 0,
-  "why": "$|I_0|=\\pi D^2B_0/(4L)$ times $B_r(D/2)=\\beta B_0D/4$ times circumference $\\pi D$ equals $mg$: $g_0=\\beta\\pi^2D^4B_0^2/(16Lm)$ (official eq. 16-17), so $g_0\\propto i_0^2$ through $B_0^2\\propto i_0^2$."
+  ]
  },
  {
   "id": 52,
@@ -620,8 +563,6 @@ export const QUESTIONS = [
    "$1.65\\ \\mu\\mathrm{m}$",
    "$412\\ \\mu\\mathrm{m}$"
   ],
-  "answer": 7,
-  "why": "Circular-aperture diffraction: $D_{o1}=2(1.22)\\lambda f/D_1=2(1.22)(0.6328\\ \\mu\\mathrm{m})(4.00/1.50)\\approx4.12\\ \\mu\\mathrm{m}$ (official eq. 1). $1.03\\ \\mu\\mathrm{m}$ is the later expanded-beam spot in water.",
   "context": "Part of the 2018 Nobel Prize in Physics was awarded to the American scientist Arthur Ashkin for his pioneering work on optical trapping (optical tweezers). Optical tweezers use a focused laser beam to trap tiny particles; figure a is a sketch of one experimental optical-tweezers setup. A He–Ne laser emits light of wavelength $\\lambda=632.8\\ \\mathrm{nm}$, with beam diameter $D_1=1.5\\ \\mathrm{mm}$ and output power $P=30\\ \\mathrm{mW}$. To make the trapping more effective, a beam expander may be placed after the emitted laser beam. After reflection by a mirror, the laser beam enters a focusing objective of focal length $f=4.0\\ \\mathrm{mm}$, which focuses the beam into the distilled water in the sample cell. In the liquid in the sample cell there is a certain number of polystyrene spheres; a polystyrene sphere may be trapped when it passes through the focused laser spot. The diameter of the spheres is $D_b=2.0\\ \\mu\\mathrm{m}$ and their density is $\\rho_b=1.0\\times10^3\\ \\mathrm{kg\\,m^{-3}}$; the refractive index of the optical glass of the sample cell is $n_g=1.46$; the refractive index of the distilled water in the cell is $n_w=1.33$; the thickness of the glass at the bottom of the sample cell is $d=1.0\\ \\mathrm{mm}$; the distance from the outer surface of the cell bottom to the centre of the focusing objective is $a=2.0\\ \\mathrm{mm}$. The temperature during the experiment is $T=300\\ \\mathrm{K}$, the refractive index of air is $n_a=1.0$, the gravitational acceleration is $g=9.80\\ \\mathrm{m\\,s^{-2}}$, and the Boltzmann constant is $k_B=1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}}$.",
   "contextImages": [
    "assets/cpho2019-p6-img1.png",
@@ -645,9 +586,7 @@ export const QUESTIONS = [
    "$2.50\\ \\mathrm{mm}$",
    "$17.5\\ \\mathrm{mm}$",
    "$1.00\\ \\mathrm{mm}$"
-  ],
-  "answer": 6,
-  "why": "Two refraction imagings: outer surface $i_1=-(n_g/n_a)o_1=2.92\\ \\mathrm{mm}$, then inner surface $i_2=-(n_w/n_g)o_2$ with $o_2=-(i_1-d)=-1.92\\ \\mathrm{mm}$ gives $i_2=1.75\\ \\mathrm{mm}$ inside the water from the inner surface (official eq. 5-7)."
+  ]
  },
  {
   "id": 54,
@@ -666,9 +605,7 @@ export const QUESTIONS = [
    "$0.109$",
    "$109$",
    "$4.36$"
-  ],
-  "answer": 3,
-  "why": "Photon momentum rate: $F_x=(p_1+p_2)(1-\\cos15^\\circ)n_w/c\\approx0.45\\times10^{-12}\\ \\mathrm{N}$; weight $=4.11\\times10^{-14}\\ \\mathrm{N}$; ratio $\\eta_x\\approx10.9$ (official eq. 18-21). $28.0$ is the $y$-ratio trap."
+  ]
  },
  {
   "id": 55,
@@ -687,9 +624,7 @@ export const QUESTIONS = [
    "$\\sqrt2\\times2.44\\times10^{-3}\\ \\mathrm{m/s}$",
    "$1.72\\times10^{-3}\\ \\mathrm{m/s}$",
    "$2.44\\times10^{3}\\ \\mathrm{m/s}$"
-  ],
-  "answer": 4,
-  "why": "Energy: $\\frac12mv_m^2=U_0$, so $v_m=\\sqrt{2(78\\times10^{-3})(1.602\\times10^{-19})/4.19\\times10^{-15}}\\approx2.44\\times10^{-3}\\ \\mathrm{m/s}$ (official eq. 28) — barely above the rms thermal speed $1.72\\times10^{-3}$ m/s."
+  ]
  },
  {
   "id": 56,
@@ -708,9 +643,7 @@ export const QUESTIONS = [
    "$3.5\\times10^{3}\\ \\mathrm{K}$",
    "$580\\ \\mathrm{K}$",
    "$2.9\\times10^{4}\\ \\mathrm{K}$"
-  ],
-  "answer": 2,
-  "why": "$I_S=W_S/(4\\pi R_S^2)=(S_{SE}/R_S)^2I\\approx6.5\\times10^7\\ \\mathrm{W/m^2}$; $T=(I_S/\\sigma)^{1/4}\\approx5.8\\times10^3\\ \\mathrm{K}$ (official eq. 16)."
+  ]
  },
  {
   "id": 57,
@@ -729,9 +662,7 @@ export const QUESTIONS = [
    "$8.0\\times10^{30}\\ \\mathrm{kg}$",
    "$6.67\\times10^{30}\\ \\mathrm{kg}$",
    "$3.0\\times10^{30}\\ \\mathrm{kg}$"
-  ],
-  "answer": 3,
-  "why": "Kepler: $M_S=4\\pi^2(1.5\\times10^{11})^3/[6.67\\times10^{-11}(365\\times24\\times3600)^2]\\approx2.0\\times10^{30}\\ \\mathrm{kg}$ (official eq. 17); mean density then $\\approx1.4\\times10^3\\ \\mathrm{kg/m^3}$."
+  ]
  },
  {
   "id": 58,
@@ -750,9 +681,7 @@ export const QUESTIONS = [
    "$\\frac{\\varepsilon_{r1}\\varepsilon_0l(b-a)}{\\theta_0}$",
    "$\\frac{\\varepsilon_{r1}\\varepsilon_0}{l\\theta_0}\\ln\\frac{b}{a}$",
    "$\\frac{\\varepsilon_{r1}\\varepsilon_0l^2}{\\theta_0}\\ln\\frac{b}{a}$"
-  ],
-  "answer": 0,
-  "why": "$C_1=Q_{01}/V_{10}$ with $Q_{01}\\propto\\varepsilon_{r1}\\varepsilon_0l\\ln(b/a)$ and $V_{10}=\\theta_0V_0/[\\theta_0+(\\sigma_1/\\sigma_2)(\\pi-\\theta_0)]$ gives $C_1=\\frac{\\varepsilon_{r1}\\varepsilon_0l}{\\theta_0}\\ln\\frac{b}{a}$ (official eq. 12) — note $R_1C_1=\\varepsilon_{r1}\\varepsilon_0/\\sigma_1$."
+  ]
  },
  {
   "id": 59,
@@ -771,9 +700,7 @@ export const QUESTIONS = [
    "$1.72\\times10^{-3}\\ \\mathrm{m/s}$",
    "$6.9\\times10^{-3}\\ \\mathrm{m/s}$",
    "$4.3\\times10^{-4}\\ \\mathrm{m/s}$"
-  ],
-  "answer": 7,
-  "why": "$m=\\rho_b\\frac{4\\pi}{3}(1.0\\times10^{-6})^3\\approx4.19\\times10^{-15}\\ \\mathrm{kg}$; $v_{\\mathrm{rms}}=\\sqrt{3k_BT/m}\\approx1.72\\times10^{-3}\\ \\mathrm{m/s}$ (official eq. 24)."
+  ]
  },
  {
   "id": 60,
@@ -793,8 +720,6 @@ export const QUESTIONS = [
    "$6.25\\times10^{-2}$",
    "$1.00\\times10^{-2}$"
   ],
-  "answer": 4,
-  "why": "$\\Phi\\approx d/L=1\\ \\mathrm{cun}/80\\ \\mathrm{cun}=1.25\\times10^{-2}$ rad — within 35% of the modern $9.3\\times10^{-3}$ rad, from 2000+ years ago.",
   "context": "Looking up at the starry sky can awaken boundless imagination. With the progress of science and technology, our understanding of the universe keeps deepening; the solution of the puzzle of the missing neutrinos, the direct detection of gravitational waves and the recent photograph of a black hole have aroused a wide public interest in exploring the universe. How can mankind, with limited equipment, observe and study the vast universe and one of its important constituents, the stars? Is it possible for members of the public with a high-school physics background to understand quantitatively the internal and external properties of a star, such as its size, mass, age, lifetime, composition and energy-production mechanism? This problem takes the star on which we depend — the Sun — as an example and, following the historical development, builds up a model of the Sun step by step from simple to complex. Since the interior of the Sun cannot be observed directly, the model that is built must be checked from many sides — age, radius, surface temperature, energy output, neutrino flux and so on — and all these must be mutually consistent within one and the same model.\n\nThe radius of the Earth is $6370\\ \\mathrm{km}$; the gravitational constant is $G=6.67\\times10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$; the Stefan–Boltzmann constant is $\\sigma=5.67\\times10^{-8}\\ \\mathrm{W\\,m^{-2}\\,K^{-4}}$; the Boltzmann constant is $k_B=1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}}$; the electron charge is $e=1.602\\times10^{-19}\\ \\mathrm{C}$; the electron mass is $m_e=0.51\\ \\mathrm{MeV}/c^2$; the proton mass is $m_p=938.3\\ \\mathrm{MeV}/c^2$; the deuteron mass is $m_D=1875.6\\ \\mathrm{MeV}/c^2$; the mass of the $^3\\mathrm{He}$ nucleus is $m_{^3\\mathrm{He}}=2808.4\\ \\mathrm{MeV}/c^2$; the mass of the $^4\\mathrm{He}$ nucleus is $m_{^4\\mathrm{He}}=3727.5\\ \\mathrm{MeV}/c^2$; the speed of light in vacuum is $c=3.00\\times10^8\\ \\mathrm{m\\,s^{-1}}$.",
   "contextImages": [
    "assets/cpho2019-p9-img1.png",
@@ -819,9 +744,7 @@ export const QUESTIONS = [
    "$4\\varepsilon_0E_0R_0^3$",
    "$8\\pi\\varepsilon_0E_0R_0^3$",
    "$\\pi\\varepsilon_0E_0R_0^3$"
-  ],
-  "answer": 6,
-  "why": "Image pair $\\mp(R_0/r)Q$ separated $2R_0^2/r$ gives $p'=(2R_0/r)(R_0/r)Q\\cdot(2r)=4\\pi\\varepsilon_0E_0R_0^3$ using $E_0=2Q/(4\\pi\\varepsilon_0r^2)$ (official eq. 4) — the classic conducting-sphere polarizability."
+  ]
  },
  {
   "id": 62,
@@ -840,9 +763,7 @@ export const QUESTIONS = [
    "$\\frac12(\\frac{R_0}{r})^3p_1$",
    "$p_1$",
    "$(\\frac{r}{R_0})^3p_1$"
-  ],
-  "answer": 1,
-  "why": "Each charge images with factor $R_0/r_i$ at $R_0^2/r_i$; expanding to first order in $\\Delta l$ gives $p_2=(R_0/r)^3p_1$ (official solution (3)) — one extra $(R_0/r)^2$ from the shrunk image separation."
+  ]
  },
  {
   "id": 63,
@@ -862,8 +783,6 @@ export const QUESTIONS = [
    "$p_1=\\frac{E_1}{k_BT}$",
    "$p_1=\\frac{1}{1+e^{E_1/k_BT}}$"
   ],
-  "answer": 3,
-  "why": "$p_1=p_0e^{-E_1/k_BT}$ and $p_0+p_1=1$ give $p_1=e^{-E_1/k_BT}/(1+e^{-E_1/k_BT})$ (official eq. 4).",
   "context": "A quantum heat engine is a heat engine that uses quantum matter as its working substance. The working principle of a quantum heat engine is described below, taking a two-level atomic system as an example. The mean energy of a two-level atom is defined as $\\langle E\\rangle=p_0E_0+p_1E_1$, where $E_0,p_0$ and $E_1,p_1$ denote the energy and the probability of the atom being in the ground state and in the excited state respectively. For simplicity assume $E_0=0$; during the cycle the energy difference between the excited state and the ground state is an adjustable parameter. The probability that the atom is in a state of energy $E$ obeys the Boltzmann distribution $p\\propto e^{-E/(k_BT)}$, where $T$ is the thermodynamic temperature and $k_B$ is Boltzmann’s constant. In a quasi-static process the change of the mean energy is $d\\langle E\\rangle=p_1dE_1+E_1dp_1$, where $p_1dE_1$ is the energy change caused by the change of the energy level, and corresponds to the work $dW$ done by the surroundings on the two-level atomic system; $E_1dp_1$ is the energy change caused by the change of the probability, and corresponds to the heat $dQ$ transferred by the surroundings to the two-level atomic system.",
   "contextImages": [
    "assets/cpho2020-p3-img1.png",
@@ -889,9 +808,7 @@ export const QUESTIONS = [
    "$(E_B-E_C)(p_B-p_A)$",
    "$2(E_B-E_C)p_B$",
    "$(E_B-E_C)p_B$"
-  ],
-  "answer": 9,
-  "why": "Adiabatic $B\\to C$: no heat, $\\Delta\\langle E\\rangle=(E_C-E_B)p_B$, work by system $W=-\\Delta\\langle E\\rangle=(E_B-E_C)p_B$ (official eq. 7)."
+  ]
  },
  {
   "id": 65,
@@ -910,9 +827,7 @@ export const QUESTIONS = [
    "$\\eta_{\\mathrm{Carnot}}=\\eta_{\\mathrm{Otto}}^2$",
    "incomparable (different working substances)",
    "$\\eta_{\\mathrm{Carnot}}=1-T_l/T_h=\\eta_{\\mathrm{Otto}}$"
-  ],
-  "answer": 9,
-  "why": "Adiabatic constant-$p_1$ legs force $E_B/k_BT_h=E_C/k_BT_l$, i.e. $T_l/T_h=E_C/E_B$; hence $\\eta_{\\mathrm{Carnot}}=1-T_l/T_h=1-E_C/E_B=\\eta_{\\mathrm{Otto}}$ — the quantum Otto cycle saturates Carnot between its extreme temperatures."
+  ]
  },
  {
   "id": 66,
@@ -933,9 +848,7 @@ export const QUESTIONS = [
    "$\\frac{fv_n}{c}(\\cos\\theta_1+\\cos\\theta_2)$",
    "$\\frac{2fv_n}{c}$",
    "$\\frac{2fv_n}{c}\\cos\\frac{\\alpha}{2}\\sin\\beta$"
-  ],
-  "answer": 4,
-  "why": "Each beam Doppler-shifts differently; the intensity beat is at their difference $\\Delta f'$. With symmetric beams $\\Delta f'=\\frac{2fv_n}{c}\\sin(\\alpha/2)\\cos\\beta$ (official (2)), within the 10²–10⁷ Hz detector band — the classic differential Doppler velocimetry signal."
+  ]
  },
  {
   "id": 67,
@@ -954,9 +867,7 @@ export const QUESTIONS = [
    "$d=2\\lambda\\sin(\\alpha/2)$",
    "$d=\\frac{\\lambda}{2\\sin(\\alpha/2)}$",
    "$d=\\frac{\\lambda}{\\alpha}$"
-  ],
-  "answer": 8,
-  "why": "Adjacent bright fringes: $2d\\sin(\\alpha/2)=\\lambda$, so $d=\\lambda/[2\\sin(\\alpha/2)]$ (official eq. 14); a particle crossing them pulses at $f_D=2fv_n\\sin(\\alpha/2)\\cos\\beta/c$."
+  ]
  },
  {
   "id": 68,
@@ -976,8 +887,6 @@ export const QUESTIONS = [
    "$\\frac{eE_0}{2\\pi m_ef\\,(2\\pi f+eB/m_e)}$",
    "$0$"
   ],
-  "answer": 5,
-  "why": "Electron circular motion: $eE_0\\pm evB=m_ev^2/R_e$ with $v=2\\pi fR_e$ gives $R_e=\\frac{eE_0}{2\\pi m_ef(2\\pi f\\mp eB/m_e)}$ by sense (official eq. 4); the $+$ leading polarization takes the minus sign shown.",
   "context": "In the vast cosmic space between the stars there is an interstellar medium. Under the action of cosmic rays the molecules of the interstellar medium lose part of their electrons and become positive ions, while the electrons wander freely outside, so that the medium is in a plasma state. A pulsar is a rapidly rotating neutron star with an extremely strong magnetic field; the electromagnetic radiation from it that is observed on the Earth is a pulse signal. Pulsar signals can be used for interstellar navigation and high-precision timekeeping; for this one must obtain the precise time of arrival of the pulse signal at the Earth and study the phase change and the dispersion of its electromagnetic radiation. The distance from a pulsar to the Earth is $d$; the mean number density of electrons in the interstellar medium is $n_e$ (of order $10^4\\ \\mathrm{m^{-3}}$). Assume there is a uniform static magnetic field $B$ in the medium (of order $10^{-10}\\ \\mathrm{T}$) whose direction is parallel to the propagation direction of the electromagnetic wave. The electron mass is $m_e$ and its charge is $-e$ ($e>0$); the permittivity of vacuum is $\\varepsilon_0$ and the speed of light in vacuum is $c$."
  },
  {
@@ -997,9 +906,7 @@ export const QUESTIONS = [
    "$f_p=\\sqrt{\\frac{n_ee^2}{4\\pi\\varepsilon_0m_e}}$",
    "$f_p=0$",
    "$f_p=\\frac{1}{2\\pi}\\sqrt{\\frac{n_ee^2}{\\varepsilon_0m_e}}\\cdot2\\pi$"
-  ],
-  "answer": 0,
-  "why": "Setting $B=0$ in the cutoff formula: $f_c=\\frac{e}{4\\pi}\\sqrt{4n_ee^2/(\\varepsilon_0m_e^2)}=\\frac{1}{2\\pi}\\sqrt{n_ee^2/(\\varepsilon_0m_e)}=:f_p$ (official eq. 11) — below $f_p$ the wave cannot propagate."
+  ]
  },
  {
   "id": 70,
@@ -1018,9 +925,7 @@ export const QUESTIONS = [
    "$\\frac{3e^3n_edB}{4\\pi^2\\varepsilon_0m_e^2cf}$",
    "$\\frac{e^3n_edB}{8\\pi^2\\varepsilon_0m_e^2cf^2}$",
    "$2\\pi fd/c$"
-  ],
-  "answer": 2,
-  "why": "Phase difference from the two refractive indices: $\\Delta\\varphi=6\\pi(d/c)f_p^2f_B/f^2=3e^3n_edB/(4\\pi^2\\varepsilon_0m_e^2cf^2)$ (official eq. 15) — Faraday rotation accumulated over the whole path, the basis of pulsar RM measurements."
+  ]
  },
  {
   "id": 71,
@@ -1039,9 +944,7 @@ export const QUESTIONS = [
    "$\\theta=\\arccos\\frac{nv}{c}\\cdot\\frac12$",
    "$\\theta=0$",
    "$\\theta=90^\\circ$"
-  ],
-  "answer": 2,
-  "why": "Wavefronts from successive positions form a cone; geometry gives $\\cos\\theta=ct/(nvt)=c/(nv)$, so $\\theta=\\arccos(c/nv)$ (official eq. 8), real only for $v>c/n$."
+  ]
  },
  {
   "id": 72,
@@ -1062,9 +965,7 @@ export const QUESTIONS = [
    "$r=R/2\\cdot(nv/c)$",
    "$r=\\frac{R}{2}\\tan\\theta$ with $\\cos\\theta=c/(nv)$",
    "$r=\\frac{R}{2}\\frac{c}{nv}$"
-  ],
-  "answer": 0,
-  "why": "$r=f\\tan\\theta$ with $f=R/2$ and $\\cos\\theta=c/(nv)$ gives $\\tan\\theta=\\sqrt{(nv/c)^2-1}$, so $r=\\frac{R}{2}\\sqrt{(nv/c)^2-1}$ (official eq. 10) — the adjustable annular aperture selects a velocity slice via this radius. (Figure shown is the detector schematic, Fig. 6b.)"
+  ]
  },
  {
   "id": 73,
@@ -1085,9 +986,7 @@ export const QUESTIONS = [
    "$4.05^\\circ$",
    "$60.0^\\circ$",
    "$81.1^\\circ$"
-  ],
-  "answer": 2,
-  "why": "In equilibrium COM hangs vertically below $Q$: $\\theta_0=\\cot^{-1}\\frac{z_C-z_Q}{x_C-x_Q}=\\cot^{-1}(0.7074)\\approx40.5^\\circ$ (official eq. 6) — the empty vessel really does tilt ~40°."
+  ]
  },
  {
   "id": 74,
@@ -1106,9 +1005,7 @@ export const QUESTIONS = [
    "$0.01226$",
    "$0.1226$",
    "$2.45$"
-  ],
-  "answer": 8,
-  "why": "$\\omega=\\sqrt{m_{qi}gd/I}$ with the official $I$ (solid-minus-hollow, eq. 8-11) evaluates to $0.1226\\sqrt{g/R}$ — a slow, stately sway, as befits a vessel designed to demonstrate stability."
+  ]
  },
  {
   "id": 75,
@@ -1127,9 +1024,7 @@ export const QUESTIONS = [
    "$h=3R$",
    "$h=0.62R$",
    "$h=1.24R$"
-  ],
-  "answer": 9,
-  "why": "Upright ⇔ total COM under $Q$: $x_{Ct}=x_Q$ gives water mass $m_S=0.9018\\rho_2\\pi R^3>\\frac23\\rho_2\\pi R^3$, so $h>R$ with $m_S=\\frac23\\rho_2\\pi R^3+\\rho_2\\pi R^2(h-R)$, yielding $h=\\frac{23-9\\sqrt3}{6}R\\approx1.235R$ (official eq. 18)."
+  ]
  },
  {
   "id": 76,
@@ -1148,9 +1043,7 @@ export const QUESTIONS = [
    "buoyancy exceeds weight",
    "total COM rising above the suspension point: $z_{CH}=z_Q$ with $x_{CH}=-x_Q$",
    "friction at suspension vanishes"
-  ],
-  "answer": 8,
-  "why": "Toppling sets in when the full system's COM rises to suspension-point height: $x_{CH}=-x_Q$, $z_{CH}=z_Q$ (official eq. 20) — beyond this the upright equilibrium is unstable and the vessel overturns, spilling its contents, exactly as the Xunzi describes."
+  ]
  },
  {
   "id": 77,
@@ -1169,9 +1062,7 @@ export const QUESTIONS = [
    "$5.5\\times10^{3}$",
    "$16$",
    "$1.6\\times10^{2}$"
-  ],
-  "answer": 5,
-  "why": "$W_{\\mathrm{tot}}\\approx1.76\\times10^{17}\\ \\mathrm{W}$ ⇒ $E_{\\mathrm{rad}}\\approx5.5\\times10^{24}\\ \\mathrm{J/yr}$ vs $E_{\\mathrm{cons}}=3\\times10^{20}$ J/yr: ratio $\\approx1.6\\times10^4$ (official eq. 13-14)."
+  ]
  },
  {
   "id": 78,
@@ -1190,9 +1081,7 @@ export const QUESTIONS = [
    "$2.4\\times10^{3}$ years",
    "$2.4\\times10^{7}$ years",
    "$2.4\\times10^{5}$ years"
-  ],
-  "answer": 7,
-  "why": "Burn rate $W_S/(4\\times3.6\\times10^6)\\approx2.7\\times10^{19}\\ \\mathrm{kg/s}$; lifetime $M_\\odot/\\dot m\\approx7.4\\times10^{10}\\ \\mathrm{s}\\approx2400$ years (official eq. 19) — absurdly short vs Earth's age, ruling out chemical burning."
+  ]
  },
  {
   "id": 79,
@@ -1211,9 +1100,7 @@ export const QUESTIONS = [
    "$14.9\\ \\mathrm{MeV}$",
    "$26.7\\ \\mathrm{keV}$",
    "$13.4\\ \\mathrm{MeV}$"
-  ],
-  "answer": 4,
-  "why": "$4m_p-m_{^4\\mathrm{He}}=4(938.3)-3727.5=25.7\\ \\mathrm{MeV}/c^2$, plus $2m_ec^2=1.02$ MeV from positron annihilation: total $\\approx26.7\\ \\mathrm{MeV}$ per $^4$He (official (5)(i)). $25.7$ forgets the annihilation energy."
+  ]
  },
  {
   "id": 80,
@@ -1234,9 +1121,7 @@ export const QUESTIONS = [
    "$i(t)=kE_0^2\\sin(2\\pi\\Delta f_Dt)$",
    "$i(t)=2kE_0^2\\cos(2\\pi\\Delta f_Dt)$",
    "$i(t)=kE_0^2\\cos(4\\pi\\Delta f_Dt+\\phi_1-\\phi_2)$"
-  ],
-  "answer": 0,
-  "why": "$|E_1+E_2|^2$ contains optical-frequency terms the detector cannot follow (average to constants) plus one difference-frequency term: $i(t)=kE_0^2\\cos(2\\pi\\Delta f_Dt+\\phi_1-\\phi_2)$ with $\\Delta f_D=\\Delta f-\\Delta f'=\\frac{2fv_n}{c}\\sin\\frac\\alpha2\\cos\\beta$ (official eq. 7-9)."
+  ]
  },
  {
   "id": 81,
@@ -1255,9 +1140,7 @@ export const QUESTIONS = [
    "$f_D=\\frac{2fv_n}{cn}\\sin\\frac\\alpha2\\cos\\beta\\times n$",
    "$f_D=f\\sin\\frac\\alpha2$",
    "$f_D=\\frac{c}{2d\\sin(\\alpha/2)}$"
-  ],
-  "answer": 0,
-  "why": "Crossing time per fringe pair $\\tau=d/(v\\cos\\beta)$ with $d=\\lambda/[2\\sin(\\alpha/2)]$ and $\\lambda=c/f$ gives $f_D=1/\\tau=\\frac{2fv_n}{c}\\sin\\frac\\alpha2\\cos\\beta$ (official eq. 15-16) — identical to the dual-beam beat frequency, as it must be."
+  ]
  },
  {
   "id": 82,
@@ -1280,8 +1163,6 @@ export const QUESTIONS = [
    "$V_M^2=\\frac{5mg(R+r)(1-\\cos\\theta_1)\\cos^2\\theta_1}{7(M+m)}$",
    "$V_M^2=\\frac{10m^2gR(1-\\cos\\theta_1)\\cos^2\\theta_1}{(M+m)[7M+(5\\sin^2\\theta_1+2)m]}$"
   ],
-  "answer": 0,
-  "why": "Momentum + no-slip rolling ($r\\omega=(R+r)\\dot\\theta$) + energy with $I=\\frac25mr^2$ give $V_M^2=\\frac{10m^2g(R+r)(1-\\cos\\theta_1)\\cos^2\\theta_1}{(M+m)[7M+(5\\sin^2\\theta_1+2)m]}$ (official eq. 4); the denominator's $5\\sin^2$ term is the rotational-energy recoil most people drop.",
   "context": "As shown in the figure, a hemisphere of radius $R$ and mass $M$ rests on a smooth horizontal table. A uniform small ball of mass $m$ and radius $r$ sits at the top of the hemisphere. At some instant the ball receives a tiny disturbance and starts to move from rest along the surface of the hemisphere. During the motion the position of the ball relative to the hemisphere is described by the angular position $\\theta$, the angle between the line joining the two centres and the vertical direction. The moment of inertia of the ball about its symmetry axis is $\\frac{2}{5}mr^2$. The coefficient of kinetic friction between the ball and the hemisphere is $\\mu$; assume the maximum static friction equals the sliding friction. The magnitude of the gravitational acceleration is $g$.",
   "contextImages": [
    "assets/cpho2018-p1-img1.png"
@@ -1308,8 +1189,6 @@ export const QUESTIONS = [
    "$F_e=\\frac{\\varepsilon_0S(E_1^2+E_2^2)}{2}$ unsimplified",
    "$F_e=-\\frac{\\varepsilon_0SU^2}{2d^3}(2x+d)$"
   ],
-  "answer": 6,
-  "why": "$E_1=\\frac Ud\\frac{d+x}{d}$, $E_2=\\frac Ud\\frac xd$; force $F_e=\\frac{\\varepsilon_0S}{2}(E_1^2-E_2^2)=\\frac{\\varepsilon_0SU^2}{2d^3}(2x+d)$ upward (official eq. 6), growing with $x$ — hence the plate oscillates and collides with both plates.",
   "context": "The plates 1 and 2 of a parallel-plate capacitor both have area $S$; they are fixed horizontally and the distance between them is $d$. They are connected in the circuit shown in the figure; the electromotive force of the source is denoted by $U$. An uncharged thin conducting plate 3, of mass $m$, has the same size as the capacitor plates. Plate 3 lies flat directly on top of plate 2 and is in good electrical contact with plate 2. The whole system is placed in a vacuum chamber; the permittivity of vacuum is $\\varepsilon_0$. After the key $K$ is closed, plate 3 collides with plates 1 and 2 in turn and moves up and down repeatedly. Assume that the electric field between any two conducting plates may be regarded as uniform; that the resistance of the wires and the internal resistance of the source are small enough that the charging and discharging times can be neglected; that after plate 3 collides with plate 1 or plate 2 electrostatic equilibrium is reached immediately, in an extremely short time; and that all collisions are perfectly inelastic. The magnitude of the gravitational acceleration is $g$.",
   "contextImages": [
    "assets/cpho2018-p2-img1.png"
@@ -1336,8 +1215,6 @@ export const QUESTIONS = [
    "$T_1=\\lambda L\\left(g+\\frac{dv}{dt}\\right)$",
    "$T_1=0$"
   ],
-  "answer": 1,
-  "why": "Momentum theorem on the left vertical run (mass $\\lambda L$, fed element brings zero vertical momentum from the pulley side bookkeeping): $-T_1+\\lambda Lg=\\lambda L\\,dv/dt$, so $T_1=\\lambda L(g-dv/dt)$ (official eq. 1) — variable-mass momentum flux is the whole trick.",
   "context": "As shown in the figure, an inextensible soft thin rope of linear mass density $\\lambda$ passes over a disc-shaped fixed pulley. The radius of the pulley is $R$ and its axle is at the height $L$ above the ground. The system is initially at rest. At $t=0$ the pulley begins to rotate counterclockwise with the constant angular velocity $\\omega$, and the rope, driven by the pulley, starts to move. The coefficient of kinetic friction between the rope and the pulley is $\\mu$. During the motion the rope on both sides of the pulley may always be regarded as vertical, neither end of the rope leaves the ground, and the rope lying on the ground may be regarded as concentrated at one point. The magnitude of the gravitational acceleration is $g$. Denote by $T_1$ and $T_2$ the magnitudes of the tension of the rope at the points where it is tangent to the left and to the right side of the pulley, respectively.",
   "contextImages": [
    "assets/cpho2018-p3-img1.png"
@@ -1360,9 +1237,7 @@ export const QUESTIONS = [
    "$\\frac52k_BT$",
    "$4k_BT$",
    "$k_BT$"
-  ],
-  "answer": 5,
-  "why": "Escaping flux weights $v_x>0$ Maxwellian by $v_x$: $\\bar E_k=\\frac{\\int_0^\\infty\\frac12mv_x^2 n v_x e^{-mv_x^2/2kT}dv_x}{\\int_0^\\infty n v_x e^{-mv_x^2/2kT}dv_x}+k_BT=2k_BT$ (official eq. 4) — hotter than the bulk $\\frac32k_BT$, which is why leaking cools the remaining gas."
+  ]
  },
  {
   "id": 87,
@@ -1385,8 +1260,6 @@ export const QUESTIONS = [
    "$\\sin\\theta_2=-\\frac{n_2}{n_1}\\sin\\theta_1$",
    "$\\sin\\theta_2=\\frac{n_2}{n_1}\\sin\\theta_1$"
   ],
-  "answer": 7,
-  "why": "Equal-phase (equal optical path) construction with signed optical path in medium 2 gives $n_1\\sin\\theta_1=n_2\\sin\\theta_2$ identically (official eq. 2-3); since $n_2<0$, $\\sin\\theta_2$ has the opposite sign — the ray bends to the same side of the normal.",
   "context": "The refractive index $n$ of a medium can be greater than $0$ and can also be less than $0$. A medium with $n<0$ is called a negative-refraction medium. When light propagates inside a negative-refraction medium its optical path is negative (the way the phase changes with the propagation distance is opposite to that in a medium with positive refractive index). If we define the refraction angle to be negative when the refracted ray and the incident ray lie on the same side of the normal to the interface, then it can be proved that the law of refraction still holds when there is a negative-refraction medium on either side of the interface, i.e. $n_1\\sin\\theta_1=n_2\\sin\\theta_2$, where both $n_1$ and $n_2$ may be greater than $0$ or less than $0$, and $\\theta_2$ is the refraction angle.",
   "contextImages": [
    "assets/cpho2018-p5-img1.png",
@@ -1410,9 +1283,7 @@ export const QUESTIONS = [
    "$v=m\\alpha$",
    "$v=\\alpha$",
    "$v=\\sqrt{2}\\alpha$"
-  ],
-  "answer": 8,
-  "why": "From $\\mathbf F\\cdot\\mathbf v=dK/dt=\\mathbf v\\cdot d\\mathbf p/dt$ applied to $K(p)$: $\\mathbf v=\\mathbf p/m+\\alpha\\hat{\\mathbf p}$, so $v=p/m+\\alpha=\\sqrt{\\alpha^2+2K/m}$ (official eq. 6-8); at $K=0$, $v=\\alpha\\ne0$ — a quasi-particle with zero kinetic energy still moves."
+  ]
  },
  {
   "id": 89,
@@ -1431,9 +1302,7 @@ export const QUESTIONS = [
    "$\\eta=1$",
    "$\\eta=\\frac{c-v}{c+v}$",
    "$\\eta=\\frac{v^2}{c^2}$"
-  ],
-  "answer": 5,
-  "why": "Momentum: $-\\varepsilon_2/c-\\varepsilon_1/c=-F$; energy: $\\varepsilon_2-\\varepsilon_1=-Fv$; with $\\eta=Fv/\\varepsilon_1$ solving gives $\\eta=2v/(c+v)$ (official eq. 4) — at $v\\to c$, $\\eta\\to1$."
+  ]
  },
  {
   "id": 90,
@@ -1453,8 +1322,6 @@ export const QUESTIONS = [
    "$n\\sqrt{\\frac{k_BT}{2\\pi m}}\\cdot2$",
    "$n\\sqrt{2\\pi k_BT/m}$"
   ],
-  "answer": 7,
-  "why": "Flux through hole: $N_{\\mathrm{leak}}=\\int_0^\\infty nv_xf(v_x)dv_x=n\\sqrt{k_BT/(2\\pi m)}$ (official eq. 2) — equivalently $n\\bar v/4$.",
   "context": "A container with adiabatic thin walls and mass $M$ is in outer space, far from any other celestial body (space may be regarded as vacuum). Observed in a certain inertial frame, the initial velocity of the container is zero. The volume of the container is $V$; it is filled with a monatomic ideal gas whose initial number of molecules is $N_0$ and whose molecular mass is $m$; the initial temperature of the gas is $T_0$. At $t=0$ a small hole of area $S$ appears in the wall of the container. Because gas leaks out of the hole the container begins to move, but it does not rotate. Assume the hole is small enough that the gas in the container stays in equilibrium throughout the leaking process. The Maxwell distribution function of the component $v_x$ of the molecular velocity along the $x$ direction is $f(v_x)=\\sqrt{\\frac{m}{2\\pi kT}}\\exp\\!\\left(-\\frac{mv_x^2}{2kT}\\right)$ ($k$ is the Boltzmann constant). During the leaking process, find:\n\nThe following integral formulas are given: $\\int_0^\\infty xe^{-Ax^2}dx=\\frac{1}{2A}$, $\\int_0^\\infty x^2e^{-Ax^2}dx=\\frac{1}{4}\\sqrt{\\frac{\\pi}{A^3}}$, $\\int_0^\\infty x^3e^{-Ax^2}dx=\\frac{1}{2A^2}$."
  },
  {
@@ -1474,9 +1341,7 @@ export const QUESTIONS = [
    "$T=T_0e^{-St/V\\sqrt{k_BT_0/(2\\pi m)}}$",
    "$T=T_0\\left(1+\\frac{S}{6V}\\sqrt{\\frac{k_BT_0}{2\\pi m}}\\,t\\right)^{-1}$",
    "$T=T_0(N/N_0)^{1/3}$ with $N=N_0(1+\\frac{S}{6V}\\sqrt{k_BT_0/(2\\pi m)}t)^{-6}$ — same value, different form"
-  ],
-  "answer": 5,
-  "why": "Energy bookkeeping with escaping mean energy $2k_BT$ gives $dN/N=3\\,dT/T$, i.e. $T\\propto N^{1/3}$; integrating the leak rate $dN=-NS\\sqrt{k_BT/(2\\pi m)}\\,dt/V$ gives $N=N_0(1+\\frac{S}{6V}\\sqrt{k_BT_0/(2\\pi m)}t)^{-6}$, hence $T=T_0(1+\\cdots)^{-2}$ (official eq. 15). Leaking preferentially removes hot molecules, so the remaining gas cools."
+  ]
  },
  {
   "id": 92,
@@ -1495,9 +1360,7 @@ export const QUESTIONS = [
    "$u(t)\\approx\\frac{7N_0}{6M}\\sqrt{\\frac{\\pi mk_BT_0}{2}}\\left[1-\\left(1+\\frac{S}{6V}\\sqrt{\\frac{k_BT_0}{2\\pi m}}\\,t\\right)^{-6}\\right]$",
    "$u(t)\\approx\\frac{6N_0}{7M}\\sqrt{\\frac{\\pi mk_BT_0}{2}}\\left[1-\\left(1+\\frac{S}{6V}\\sqrt{\\frac{k_BT_0}{2\\pi m}}\\,t\\right)^{-7}\\right]$",
    "$u(t)\\approx\\frac{N_0m}{M}\\sqrt{\\frac{k_BT_0}{m}}\\left[1-e^{-St/V}\\right]$"
-  ],
-  "answer": 8,
-  "why": "Momentum: $(M+Nm)du=-m\\bar v_xdN$ with $\\bar v_x=\\sqrt{\\pi k_BT/(2m)}$; integrating with $N(t)$ from part (3) under $M\\gg N_0m$ gives $|u(t)|\\approx\\frac{6N_0}{7M}\\sqrt{\\pi mk_BT_0/2}\\left[1-(1+\\frac{S}{6V}\\sqrt{k_BT_0/(2\\pi m)}t)^{-7}\\right]$ (official eq. 20), saturating as the gas empties."
+  ]
  },
  {
   "id": 93,
@@ -1520,8 +1383,6 @@ export const QUESTIONS = [
    "$A(x)=A_0\\sqrt{e^{-2\\gamma x}+e^{-4\\gamma L+2\\gamma x}+2e^{-2\\gamma L}\\cos\\left(\\frac{2\\omega}{u}(x-L)\\right)}$",
    "$A(x)=A_0\\frac{\\sqrt{e^{-2\\gamma x}+e^{-4\\gamma L+2\\gamma x}-2e^{-2\\gamma L}\\cos\\left(\\frac{2\\omega L}{u}\\right)}}{\\sqrt{1+e^{-4\\gamma L}-2e^{-2\\gamma L}\\cos\\left(\\frac{2\\omega L}{u}\\right)}}$"
   ],
-  "answer": 7,
-  "why": "Superpose decaying incident and fixed-end reflected waves: $A(x)=A_1\\sqrt{e^{-2\\gamma x}+e^{-4\\gamma L+2\\gamma x}-2e^{-2\\gamma L}\\cos[\\frac{2\\omega}{u}(x-L)]}$ with $A_1=A_0/\\sqrt{1+e^{-4\\gamma L}-2e^{-2\\gamma L}\\cos(2\\omega L/u)}$ (official eq. 3-5) — the interference term depends on $x-L$, not just $L$.",
   "context": "As shown in the figure, a taut string of length $L$ is placed horizontally along the $x$ axis. The left end of the string is at the origin of coordinates. The string can be connected to a vibration source through its left or its right end, so that the string performs transverse forced vibrations along the $y$ direction; the propagation speed of the vibration is $u$.",
   "contextImages": [
    "assets/cpho2018-p3-img2.png"
@@ -1544,9 +1405,7 @@ export const QUESTIONS = [
    "$x_n=n\\frac{2\\pi u}{\\omega}$",
    "no nodes inside the string",
    "$x_n=L-n\\frac{2\\pi u}{\\omega}$"
-  ],
-  "answer": 5,
-  "why": "Nodes where $\\sin(\\omega x/u-\\omega L/u)=0$: $x_n=L-n\\pi u/\\omega$ with $0\\le n<L\\omega/(\\pi u)$ (official eq. 11-12); antinodes at $x_a=L-\\frac{\\pi u}{2\\omega}-l\\frac{\\pi u}{\\omega}$ (eq. 13)."
+  ]
  },
  {
   "id": 95,
@@ -1565,9 +1424,7 @@ export const QUESTIONS = [
    "$y=\\frac{A_0}{\\sin(\\omega L/u)}\\left[\\sin(\\frac{\\omega L}{u}-\\frac{\\omega x}{u})\\cos\\omega t+\\sin(\\frac{\\omega x}{u})\\cos(\\omega t+\\varphi_0)\\right]$; resonance $\\omega=\\frac{2n_2\\pi u}{L}$",
    "$y=\\frac{A_0}{\\cos(\\omega L/2u)}\\cos(\\frac{\\omega L}{2u}-\\frac{\\omega x}{u})\\cos\\omega t$; resonance $\\omega=\\frac{(2n_1+1)\\pi u}{L}$",
    "$y=2A_0\\cos\\omega t$ (rigid translation)"
-  ],
-  "answer": 8,
-  "why": "Superposing left-driven and right-driven solutions with $\\varphi_0=0$ gives $y=\\frac{A_0}{\\cos(\\omega L/2u)}\\cos(\\frac{\\omega L}{2u}-\\frac{\\omega x}{u})\\cos\\omega t$ (official eq. 16); divergence at $\\cos(\\omega L/2u)=0$ ⇒ $\\omega=(2n_1+1)\\pi u/L$ (eq. 17)."
+  ]
  },
  {
   "id": 96,
@@ -1586,9 +1443,7 @@ export const QUESTIONS = [
    "$y=2A_0\\sin(\\frac{\\omega x}{u})\\cos\\omega t$; no resonance",
    "$y=0$ for all $\\omega$",
    "$y=\\frac{A_0}{\\sin(\\omega L/2u)}\\sin(\\frac{\\omega x}{2u})\\cos\\omega t$; resonance $\\omega=\\frac{n\\pi u}{L}$"
-  ],
-  "answer": 6,
-  "why": "With $\\varphi_0=\\pi$: $y=\\frac{A_0}{\\sin(\\omega L/2u)}\\sin(\\frac{\\omega L}{2u}-\\frac{\\omega x}{u})\\cos\\omega t$ (official eq. 18), divergent at $\\sin(\\omega L/2u)=0$ ⇒ $\\omega=2n_2\\pi u/L$, $n_2=1,2,\\dots$ (eq. 19) — the in-phase vs antiphase resonance ladders differ by half a harmonic."
+  ]
  },
  {
   "id": 97,
@@ -1607,9 +1462,7 @@ export const QUESTIONS = [
    "$\\frac27g\\sin\\theta_2-\\mu g\\cos\\theta_2+a_M(\\theta_2)\\left(\\frac27\\cos\\theta_2+\\mu\\sin\\theta_2\\right)+\\frac{\\mu(M+m)^2V_M^2(\\theta_2)}{(R+r)m^2\\cos^2\\theta_2}=0$",
    "$\\mu mg\\cos\\theta_2=\\frac27mg\\sin\\theta_2+a_M(\\theta_2)\\cos\\theta_2$",
    "$\\frac{5}{7}mg\\sin\\theta_2=\\mu\\left(mg\\cos\\theta_2-m\\frac{v_C^2}{R+r}\\right)$"
-  ],
-  "answer": 7,
-  "why": "Setting $f=\\mu N$ with $f=\\frac{2m}{7}(g\\sin\\theta+a_M\\cos\\theta)$, $N=mg\\cos\\theta-ma_M\\sin\\theta-mv_C^2/(R+r)$ and $v_C=(M+m)V_M/(m\\cos\\theta)$ gives official eq. (13) — option A; the centripetal and recoil terms are what make slipping nontrivial."
+  ]
  },
  {
   "id": 98,
@@ -1628,9 +1481,7 @@ export const QUESTIONS = [
    "$v'_C=\\sqrt{Rg\\cos\\theta_3}$",
    "$v'_C=\\sqrt{(R+r)g\\cos\\theta_3}/2$",
    "$v'_C=\\sqrt{7(R+r)g\\cos\\theta_3/5}$"
-  ],
-  "answer": 0,
-  "why": "At $N=0$, $a_M=0$ so $mg\\cos\\theta_3=mv_C'^2/(R+r)$, giving $v'_C=\\sqrt{(R+r)g\\cos\\theta_3}$ (official eq. 16)."
+  ]
  },
  {
   "id": 99,
@@ -1649,9 +1500,7 @@ export const QUESTIONS = [
    "$U_{\\min}=\\sqrt{\\frac{2md^2g}{\\varepsilon_0S}}$",
    "$U_{\\min}=\\sqrt{\\frac{md^2g}{\\varepsilon_0S}}$",
    "$U_{\\min}=\\sqrt{\\frac{2md^2g}{3\\varepsilon_0S}}$"
-  ],
-  "answer": 7,
-  "why": "At $x=0$, $F_e=\\varepsilon_0SU^2/(2d^2)\\ge mg$ gives $U_{\\min}=\\sqrt{2md^2g/(\\varepsilon_0S)}$ (official eq. 8)."
+  ]
  },
  {
   "id": 100,
@@ -1670,9 +1519,7 @@ export const QUESTIONS = [
    "$T=2\\sqrt{\\frac{2m}{B}}$",
    "$T=\\frac{d}{U}\\sqrt{\\frac{m}{\\varepsilon_0S}}\\ln\\frac{3Bd}{Bd-2g}$",
    "$T=\\frac{2d}{U}\\sqrt{\\frac{md}{\\varepsilon_0S}}$"
-  ],
-  "answer": 2,
-  "why": "Integrating $v\\,dv=(a_0+Bx)dx$ upward and the symmetric downward acceleration gives $t_1,t_2$ whose sum is official eq. (20) — option A; note the upward/downward asymmetries $+2g$ vs $-2g$ inside the two logarithms."
+  ]
  },
  {
   "id": 101,
@@ -1694,9 +1541,7 @@ export const QUESTIONS = [
    "$v_{\\max}=\\sqrt{Lg(1-e^{-\\mu\\pi})-Rg\\frac{2\\mu}{1+\\mu^2}(1+e^{-\\mu\\pi})}$",
    "$v_{\\max}=R\\omega$ always",
    "$v_{\\max}=\\sqrt{Lg+Rg\\frac{2\\mu}{1+\\mu^2}}$"
-  ],
-  "answer": 1,
-  "why": "Setting $dv/dt=0$ in the tension relation (official eq. 11) gives $v_{\\max}^2=Lg(1-e^{-\\mu\\pi})+Rg\\frac{2\\mu}{1+\\mu^2}(1+e^{-\\mu\\pi})$ (eq. 12), valid when $R\\omega$ exceeds it; otherwise $v_{\\max}=R\\omega$."
+  ]
  },
  {
   "id": 102,
@@ -1718,9 +1563,7 @@ export const QUESTIONS = [
    "$\\frac{n_1}{s_1}-\\frac{n_2}{s_2}=\\frac{n_2-n_1}{R}$",
    "$\\frac{n_1}{s_1}+\\frac{n_2}{s_2}=0$",
    "$\\frac{n_1}{s_1}+\\frac{n_2}{s_2}=\\frac{n_1+n_2}{R}$"
-  ],
-  "answer": 6,
-  "why": "Paraxial geometry with $\\theta_1=\\alpha_1+\\beta$, $-\\theta_2=\\alpha_2-\\beta$ and $n_1\\sin\\theta_1=n_2\\sin\\theta_2$ gives $\\frac{n_1}{s_1}+\\frac{n_2}{s_2}=\\frac{n_2-n_1}{R}$ (official eq. 9) — the same form as the ordinary positive-index formula, but now $n_2<0$."
+  ]
  },
  {
   "id": 103,
@@ -1742,9 +1585,7 @@ export const QUESTIONS = [
    "$s_2=-f+d$",
    "$s_2=\\frac{n_2R(f-d)}{(n_2-n_1)(f-d)+n_1R}$",
    "$s_2=\\frac{n_2R(f-d)}{(n_1-n_2)(f-d)+n_1R}$"
-  ],
-  "answer": 8,
-  "why": "Substituting $s_1=-(f-d)$ into $\\frac{n_1}{s_1}+\\frac{n_2}{s_2}=\\frac{n_2-n_1}{R}$ gives $s_2=\\frac{n_2R(f-d)}{(n_2-n_1)(f-d)+n_1R}$ (official eq. 16); for $n_2=-1.5$, $d=0.85R$ it puts the focus at $1.56R$ — on the far side."
+  ]
  },
  {
   "id": 104,
@@ -1764,8 +1605,6 @@ export const QUESTIONS = [
    "$\\mathbf v=\\mathbf p/m$ only for $p\\to0$",
    "$\\mathbf v=\\frac{\\mathbf p}{m^2}$"
   ],
-  "answer": 3,
-  "why": "$dK=\\frac{\\mathbf p}{m}\\cdot d\\mathbf p=\\mathbf v\\cdot d\\mathbf p$ for arbitrary $d\\mathbf p$ gives $\\mathbf v=\\mathbf p/m$ (official eq. 3).",
   "context": "In solid materials the physical properties can be studied, once the interactions are taken into account, with the concept of a “quasi-particle”. The relation between the kinetic energy and the momentum of a quasi-particle may differ from that of a real particle. When an external electric or magnetic field is applied, the motion of a quasi-particle can often be treated by the methods of classical mechanics. In a certain two-dimensional interface structure there are quasi-particles of charge $q$ and effective mass $m$, which can move only in the $x$–$y$ plane; the relation between their kinetic energy $K$ and the magnitude $p$ of their momentum is $K=\\frac{p^2}{2m}+\\alpha p$, where $\\alpha$ is a positive constant."
  },
  {
@@ -1785,9 +1624,7 @@ export const QUESTIONS = [
    "$\\mathbf v=\\frac{\\mathbf p}{m}+\\frac{\\alpha}{p}\\hat{\\mathbf p}$",
    "$\\mathbf v=\\frac{2\\mathbf p}{m}+\\alpha\\frac{\\mathbf p}{p}$",
    "$\\mathbf v=\\frac{\\mathbf p}{m}-\\alpha\\frac{\\mathbf p}{p}$"
-  ],
-  "answer": 2,
-  "why": "$dK=(\\frac{\\mathbf p}{m}+\\alpha\\frac{\\mathbf p}{p})\\cdot d\\mathbf p=\\mathbf v\\cdot d\\mathbf p$ ⇒ $\\mathbf v=\\frac{\\mathbf p}{m}+\\alpha\\hat{\\mathbf p}$ (official eq. 5)"
+  ]
  },
  {
   "id": 106,
@@ -1806,9 +1643,7 @@ export const QUESTIONS = [
    "$R=\\frac{\\sqrt{m^2\\alpha^2+2mK}-m\\alpha}{qB^2}$",
    "$R=\\frac{\\sqrt{2mK}}{qB}$",
    "$R=\\frac{m\\alpha}{qB}$"
-  ],
-  "answer": 5,
-  "why": "Circular dynamics $\\frac{pv}{R}=qvB$ gives $R=p/(qB)$ with $p=-m\\alpha+\\sqrt{m^2\\alpha^2+2mK}$ (official eq. 11), since $\\mathbf v$ and $\\mathbf p$ are parallel for this dispersion."
+  ]
  },
  {
   "id": 107,
@@ -1827,9 +1662,7 @@ export const QUESTIONS = [
    "$a_y=-\\frac{qE}{m}\\frac{\\alpha\\cos\\theta\\sin\\theta}{v-\\alpha}$",
    "$a_y=\\frac{qE}{m}$",
    "$a_y=-\\frac{qE}{m}\\frac{\\alpha\\sin^2\\theta}{v-\\alpha}$"
-  ],
-  "answer": 7,
-  "why": "Solving the coupled acceleration equations from $\\dot{\\mathbf p}=qE\\hat{\\mathbf x}$ gives $a_y=-\\frac{qE}{m}\\frac{\\alpha\\cos\\theta\\sin\\theta}{v-\\alpha}$ (official eq. 20) — a transverse acceleration in a longitudinal field, the signature of this quasiparticle dispersion."
+  ]
  },
  {
   "id": 108,
@@ -1848,9 +1681,7 @@ export const QUESTIONS = [
    "$\\eta'=1$",
    "$\\eta'=\\frac{v}{2c}$",
    "$\\eta'=-1$ (heat flows cold to hot)"
-  ],
-  "answer": 2,
-  "why": "In $S'$, $T'_1=\\sqrt{\\frac{c-v}{c+v}}T_1$ (eq. 14) and perfect reflection leaves $\\nu'_2=\\nu'_1$, so $T'_2=T'_1$ (eq. 15) and $\\eta'=1-T'_2/T'_1=0$ (eq. 16), consistent with zero mirror displacement (no work) in $S'$."
+  ]
  },
  {
   "id": 109,
@@ -1870,8 +1701,6 @@ export const QUESTIONS = [
    "$\\eta=\\frac{2v}{c-v}$",
    "$\\eta=\\frac{c-v}{c+v}$"
   ],
-  "answer": 1,
-  "why": "Photon momentum $-\\varepsilon_2/c-\\varepsilon_1/c=-F$ and energy $\\varepsilon_2-\\varepsilon_1=-Fv$ give $\\eta=Fv/\\varepsilon_1=2v/(c+v)$ (official eq. 4), identical to the Carnot result of part (3).",
   "context": "Thermal radiation falls on a mirror; the mirror can use the radiation pressure of the thermal radiation to do work on the surroundings. This process can be studied by dynamics or by thermodynamics. For simplicity, treat the thermal radiation as one-dimensional blackbody radiation falling normally on a plane ideal (totally) reflecting mirror. The radiation pressure on the mirror is balanced by an external resistance force, so that the mirror moves uniformly with velocity $v$ in the same direction as the incident radiation. In the laboratory frame the one-dimensional blackbody radiation spectrum at temperature $T$ (the radiation energy emitted per unit time per unit frequency interval near the frequency $\\nu$) is $\\varphi(\\nu,T)=\\frac{2h\\nu}{e^{h\\nu/kT}-1}$, where $h$ is the Planck constant and $k$ is the Boltzmann constant. The speed of light in vacuum is $c$."
  },
  {
@@ -1891,9 +1720,7 @@ export const QUESTIONS = [
    "$5.0\\times10^{5}\\ \\mathrm{K}$",
    "$1.0\\times10^{6}\\ \\mathrm{K}$",
    "$10^{4}\\ \\mathrm{K}$"
-  ],
-  "answer": 4,
-  "why": "$8.4\\times10^{23}<n_p<5.4\\times10^{25}\\ \\mathrm{cm^{-3}}$ bounds the reaction rate $R(T)=P_{PP}/n_p$ to $5.4\\times10^{-45}\\ldots3.5\\times10^{-43}\\ \\mathrm{cm^3/s}$; intersecting with the PP curve gives $T\\approx1.0\\times10^7\\ \\mathrm{K}$ (official eq. 26-27)."
+  ]
  },
  {
   "id": 111,
@@ -1912,9 +1739,7 @@ export const QUESTIONS = [
    "$0.26\\ \\mathrm{MeV}$",
    "$0.49\\ \\mathrm{MeV}$",
    "$0.511\\ \\mathrm{MeV}$"
-  ],
-  "answer": 8,
-  "why": "Max neutrino energy occurs when deuteron and positron move together: their recoil kinetic energy $\\approx p_\\nu^2/(2m_Dc^2)$ is negligible, so $E_{\\nu,\\max}\\approx0.49\\ \\mathrm{MeV}$ (official eq. 28-30) — the neutrino carries essentially all the energy."
+  ]
  },
  {
   "id": 112,
@@ -1933,9 +1758,7 @@ export const QUESTIONS = [
    "$\\left(\\frac{r}{R_0}\\right)^3p_1$",
    "$p_1$",
    "$2\\left(\\frac{R_0}{r}\\right)^3p_1$"
-  ],
-  "answer": 9,
-  "why": "The two external charges produce an image dipole $p'=(R_0/r)^3p_1$ plus a centre-charge/image-charge pair dipole $p''=(R_0/r)^3p_1$; together $p'_{\\mathrm{tot}}=2(R_0/r)^3p_1$ (official eq. 8) — both aligned with the external dipole."
+  ]
  },
  {
   "id": 113,
@@ -1954,9 +1777,7 @@ export const QUESTIONS = [
    "tends to infinity as $r\\to2R_0$ due to electrostatic induction (image-charge series)",
    "tends to a finite maximum $\\approx8E_0$",
    "remains $\\le E_0$ for every gap"
-  ],
-  "answer": 7,
-  "why": "Each induced image spawns further images in the other sphere; the infinite image recursion produces unbounded opposite charges facing each other across the vanishing gap, so the midpoint field diverges (official part 5, spark discharge excluded)."
+  ]
  },
  {
   "id": 114,
@@ -1975,9 +1796,7 @@ export const QUESTIONS = [
    "$\\Delta\\varphi_\\mp=\\frac{3e^3n_edB}{4\\pi^2\\varepsilon_0m_e^2cf^2}\\frac{\\Delta n_e}{n_e}$",
    "$\\Delta\\varphi_\\mp=\\frac{\\pi f^2}{n c f_p^2}\\frac{\\Delta n_e}{n_e}$",
    "$\\Delta\\varphi_\\mp=0$"
-  ],
-  "answer": 4,
-  "why": "$\\Delta n_\\mp=-\\frac{f_p^2}{2nf(f\\mp f_B)}\\frac{\\Delta n_e}{n_e}$ and $\\Delta k=2\\pi f\\Delta n/c$ give $\\Delta\\varphi_\\mp=-d\\Delta k_\\mp=\\frac{\\pi f_p^2}{nc(f\\mp f_B)}\\frac{\\Delta n_e}{n_e}$ (official eq. 16-17) — Faraday-rotation fluctuations probe interstellar turbulence."
+  ]
  },
  {
   "id": 115,
@@ -1999,8 +1818,6 @@ export const QUESTIONS = [
    "empty (no allowed region)",
    "$x+y\\le1$ (a half-plane)",
    "$(y-\\frac12)(y-\\sqrt3x)(y+\\sqrt3x)\\ge0$"
-  ],
-  "answer": 0,
-  "why": "With $d_1=y$, $d_2=-(√3x+y-1)/2$, $d_3=(√3x-y+1)/2$ and $K\\to0$, the triangle inequalities reduce to $(y-\\frac12)(y-\\sqrt3x)(y+\\sqrt3x)\\le0$ (official eq. 17) — the triangular Dalitz boundary for massless pions."
+  ]
  }
 ];

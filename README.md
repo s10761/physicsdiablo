@@ -23,8 +23,9 @@ AGENTS.md        local agent handoff (gitignored)
 ## Auth & marking
 
 - Google sign-in via Firebase Auth, restricted to `@syss.edu.hk`.
-- Questions come from Firestore `questions` (no answers), with a bundled
-  fallback in `js/questions.js`.
+- Questions come from Firestore `questions` (no answers). The public
+  `js/questions.js` ships question text/figures only — answer keys and
+  explanations live solely in Firestore `answerKeys` + Cloudflare KV.
 - On submit, picks + Firebase ID token go to
   `https://physicsdiablo-marking.s10761.workers.dev/submit`, which verifies
   the token, reads answer keys from Cloudflare KV, and returns verdicts +
@@ -32,7 +33,7 @@ AGENTS.md        local agent handoff (gitignored)
 
 ## Admin CLI (local only)
 
-Run in `~/physicsdiablo` with `gcloud` and `cf` logged in:
+Run in `~/physicsdiablo` with `gcloud` and `cf` logged in (reads local gitignored `diablo-all.json`):
 
 ```bash
 node tools/admin.mjs status                  # bank overview

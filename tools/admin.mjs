@@ -9,10 +9,11 @@
 //
 // Requires: gcloud auth (for Firestore admin REST) and cf auth
 // (CLOUDFLARE_API_TOKEN from ~/.config/cloudflare/config/default.json).
-import { QUESTIONS } from "../js/questions.js";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
+// Local full bank (gitignored) carries answers; public js/questions.js does not.
+const QUESTIONS = JSON.parse(readFileSync(new URL("../diablo-all.json", import.meta.url), "utf8"));
 import os from "node:os";
 
 const PROJECT = "physicsdiablo";

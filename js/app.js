@@ -1,8 +1,7 @@
-import { QUESTIONS } from "./questions.js";
 import { auth, db, signInWithGoogle, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, callSubmitAnswers } from "./fb.js";
 import { ALLOWED_DOMAINS, isConfigured } from "./config.js";
 const app = document.getElementById("app"), statsEl = document.getElementById("stats");
-let BANK = QUESTIONS, fromFirestore = false; // replaced by Firestore questions at sign-in when seeded
+let BANK = []; // loaded from Firestore after sign-in (no answers in client code)
 const view = () => window.__pdMain || app;
 const typeset = () => { if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([view()]).catch(() => {}); }; // quiz screens render here, below the sign-in bar
 const store = {
@@ -170,25 +169,20 @@ function runQuiz(qs, title) {
     const unanswered = picks.filter(p => p === null).length;
     if (unanswered && !confirm(`${unanswered} question(s) unanswered — submit anyway?`)) return;
     submitted = true;
-    let keyMap = null;
-    if (fromFirestore) {
-      try {
-        const { results } = await callSubmitAnswers(qs.map((q, i) => ({ id: q.id, picked: picks[i] })));
-        keyMap = Object.fromEntries(results.map(r => [r.id, r]));
-      } catch (e) {
-        // Cloud Function not deployed yet (needs Blaze plan) — fall back to
-        // the bundled local bank for marking so practice still works.
-        console.warn("submitAnswers unavailable, local marking fallback:", e.message);
-        const local = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
-        if (qs.every(q => local[q.id])) keyMap = Object.fromEntries(qs.map(q => [q.id, { answer: local[q.id].answer, why: local[q.id].why }]));
-        else { submitted = false; alert("Marking failed (server function not deployed): " + e.message); return; }
-      }
+    let keyMap;
+    try {
+      const { results } = await callSubmitAnswers(qs.map((q, i) => ({ id: q.id, picked: picks[i] })));
+      keyMap = Object.fromEntries(results.map(r => [r.id, r]));
+    } catch (e) {
+      submitted = false;
+      alert("Marking failed — please try again: " + e.message);
+      return;
     }
     let correct = 0;
     qs.forEach((q, qi) => {
       const card = cardEls[qi], picked = picks[qi];
-      const answer = keyMap ? keyMap[q.id].answer : q.answer;
-      const why = keyMap ? keyMap[q.id].why : q.why;
+      const answer = keyMap[q.id].answer;
+      const why = keyMap[q.id].why;
       if (picked === answer) correct++;
       card._opts.querySelectorAll(".option").forEach((b) => {
         const idx = Number(b.dataset.orig);
@@ -208,8 +202,8 @@ function runQuiz(qs, title) {
     const results = qs.map((q, qi) => ({ q, picked: picks[qi] }));
     const stats = store.get("stats", { answered: 0, correct: 0, mistakes: [] });
     stats.answered += results.length; stats.correct += correct;
-    stats.mistakes = [...new Set([...stats.mistakes.filter(id => !results.some(r => r.picked === (keyMap ? keyMap[r.q.id]?.answer : r.q.answer))),
-      ...results.filter(r => r.picked !== (keyMap ? keyMap[r.q.id]?.answer : r.q.answer)).map(r => r.q.id)])];
+    stats.mistakes = [...new Set([...stats.mistakes.filter(id => !results.some(r => r.picked === keyMap[r.q.id]?.answer)),
+      ...results.filter(r => r.picked !== keyMap[r.q.id]?.answer).map(r => r.q.id)])];
     store.set("stats", stats); showStats();
     const pct = Math.round(100 * correct / results.length);
     head.replaceChildren(
@@ -255,8 +249,8 @@ function startApp(user) {
     try {
       const snap = await getDocs(collection(db, "questions"));
       const docs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.id - b.id);
-      if (docs.length) { BANK = docs; fromFirestore = true; }
-    } catch (e) { console.warn("Firestore questions unavailable, using local bank:", e.message); }
+      BANK = docs;
+    } catch (e) { console.warn("Firestore questions unavailable:", e.message); }
     origHome();
   })();
 }
