@@ -9,7 +9,7 @@ let certCache = null;
 async function getCerts(bust = false) {
   if (!bust && certCache && certCache.expires > Date.now()) return certCache.keys;
   const url = bust ? `${CERTS_URL}?t=${Date.now()}` : CERTS_URL;
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url);
   if (!res.ok) throw new Error("cert fetch failed");
   const keys = (await res.json()).keys || [];
   // Short TTL: Google rotates keys without waiting for old cache-control.
