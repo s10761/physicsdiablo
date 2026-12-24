@@ -36,6 +36,7 @@ const groupOfQ = (q) => q.group || ((q.topic.split("· ")[1] || q.topic).replace
 const partOfQ = (q) => q.part || Number((q.topic.match(/\((\d+)\)/) || [])[1] || 1);
 
 function home() {
+  sessionStorage.removeItem("pd_session");
   showStats();
   const intro = el("div", "card intro");
   intro.append(
@@ -60,6 +61,7 @@ function home() {
   [1, 2, 3].forEach(n => { const o = el("option", null, n === 1 ? "1 question" : n + " questions"); o.value = n; nSel.append(o); });
   const go = el("button", "action", "Start");
   go.onclick = () => {
+    sessionStorage.removeItem("pd_session");
     const pickedGroups = shuffle(groupNames).slice(0, Math.min(+nSel.value, groupNames.length));
     const parts = pickedGroups.flatMap(g => groups[g].sort((a, b) => partOf(a) - partOf(b) || (a.partLabel || "").localeCompare(b.partLabel || "") || a.id - b.id));
     runQuiz(parts, `PhysicsDiablo questions: ${pickedGroups.join(", ")}`);
@@ -71,6 +73,7 @@ function home() {
   if (missed.length) {
     const redo = el("button", "secondary", `Redo mistakes (${missed.length})`);
     redo.onclick = () => {
+      sessionStorage.removeItem("pd_session");
       // Redo whole questions, not isolated subparts: full official context,
       // figures and the buildup parts are needed to actually solve them.
       const groupsWithMistakes = [...new Set(missed.map(q => q.group))].sort();
@@ -87,10 +90,17 @@ function home() {
   typeset();
 }
 
-function runQuiz(qs, title) {
+function runQuiz(qs, title, restore = null) {
   // Scroll style: every question on one page, pick freely, submit once at the end.
-  const picks = new Array(qs.length).fill(null);
-  let submitted = false;
+  const picks = restore?.picks ? [...restore.picks] : new Array(qs.length).fill(null);
+  let submitted = !!restore?.submitted;
+  let keyMapNow = restore?.keyMap || null;
+  const saveSession = (keyMap = keyMapNow) => {
+    try { sessionStorage.setItem("pd_session", JSON.stringify({
+      ids: qs.map(q => q.id), title, picks, submitted,
+      orders: cardEls.map(c => c._order), keyMap,
+    })); } catch {}
+  };
 
   const wrap = el("div");
   const head = el("div", "card quiz-head");
@@ -149,7 +159,7 @@ function runQuiz(qs, title) {
     const opts = el("div", "options");
     // Shuffle option order on every run (diploma-barrier: correct slot moves).
     // picks[] stores the ORIGINAL option index; display letters follow position.
-    const order = shuffle(q.options.map((_, i) => i));
+    const order = restore?.orders?.[qi] || shuffle(q.options.map((_, i) => i));
     card._order = order;
     order.forEach((idx, pos) => {
       const opt = q.options[idx];
@@ -162,12 +172,13 @@ function runQuiz(qs, title) {
         b.append(oi);
       }
       b.dataset.orig = idx;
+      if (picks[qi] === idx) b.classList.add("selected");
       b.onclick = () => {
         if (submitted) return;
         picks[qi] = idx;
         opts.querySelectorAll(".option").forEach(x => x.classList.remove("selected"));
         b.classList.add("selected"); b.classList.remove("right", "wrong");
-        updateProgress();
+        updateProgress(); saveSession();
       };
       opts.append(b);
     });
@@ -180,20 +191,7 @@ function runQuiz(qs, title) {
   const submitBtn = el("button", "action", "Submit");
   const homeBtn = el("button", "secondary", "Back to topics");
   homeBtn.onclick = home;
-  submitBtn.onclick = async () => {
-    if (submitted) return;
-    const unanswered = picks.filter(p => p === null).length;
-    if (unanswered && !confirm(`${unanswered} question(s) unanswered — submit anyway?`)) return;
-    submitted = true;
-    let keyMap;
-    try {
-      const { results } = await callSubmitAnswers(qs.map((q, i) => ({ id: q.id, picked: picks[i] })));
-      keyMap = Object.fromEntries(results.map(r => [r.id, r]));
-    } catch (e) {
-      submitted = false;
-      alert("Marking failed — please try again: " + e.message);
-      return;
-    }
+  const applyMarking = (keyMap) => {
     let correct = 0;
     qs.forEach((q, qi) => {
       const card = cardEls[qi], picked = picks[qi];
@@ -227,18 +225,43 @@ function runQuiz(qs, title) {
       el("h2", null, `You scored ${correct}/${results.length} (${pct}%)`),
       el("p", "explain result-line", pct === 100 ? "Perfect set — flawless!" : pct >= 80 ? "Excellent work — scroll to review." : pct >= 50 ? "Solid — scroll to review the misses." : "Keep going — mistakes saved for redo."));
     submitBtn.textContent = "Submitted ✓"; submitBtn.disabled = true;
-    const again = el("button", "secondary", "New set");
-    again.onclick = home;
-    foot.append(again);
+    if (![...foot.children].some(b => b.textContent === "New set")) {
+      const again = el("button", "secondary", "New set");
+      again.onclick = home;
+      foot.append(again);
+    }
     typeset();
     wrap.scrollIntoView({ behavior: "smooth" });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  submitBtn.onclick = async () => {
+    if (submitted) return;
+    const unanswered = picks.filter(p => p === null).length;
+    if (unanswered && !confirm(`${unanswered} question(s) unanswered — submit anyway?`)) return;
+    submitted = true;
+    try {
+      const { results } = await callSubmitAnswers(qs.map((q, i) => ({ id: q.id, picked: picks[i] })));
+      keyMapNow = Object.fromEntries(results.map(r => [r.id, r]));
+      applyMarking(keyMapNow);
+      saveSession(keyMapNow);
+    } catch (e) {
+      submitted = false;
+      alert("Marking failed — please try again: " + e.message);
+    }
   };
   foot.append(submitBtn, homeBtn);
   wrap.append(foot);
   view().replaceChildren(wrap);
   typeset();
   updateProgress();
+  saveSession();
+  if (submitted && restore?.keyMap) {
+    // Restored an already-submitted run: repaint verdicts without re-marking.
+    submitted = false;
+    applyMarking(restore.keyMap);
+    submitted = true;
+  }
 }
 // ---- Login gate (same pattern as the reference site) ----
 // The quiz UI only renders after Firebase Auth reports a signed-in user
@@ -267,6 +290,14 @@ function startApp(user) {
       const docs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.id - b.id);
       BANK = docs;
     } catch (e) { console.warn("Firestore questions unavailable:", e.message); }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("pd_session") || "null");
+      if (saved?.ids?.length) {
+        const byId = Object.fromEntries(BANK.map(q => [String(q.id), q]));
+        const qs = saved.ids.map(id => byId[id]);
+        if (qs.every(Boolean)) { runQuiz(qs, saved.title, saved); return; }
+      }
+    } catch {}
     origHome();
   })();
 }
