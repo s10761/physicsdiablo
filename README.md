@@ -26,6 +26,9 @@ Cloud Functions (as the reference SYSS site does).
 ## How the gate works
 
 `js/app.js` listens to Firebase `onAuthStateChanged`: no user → sign-in
-screen only; signed-in user not in `members/{email}` → access-denied
-screen; member → quiz UI + sign-out. `firestore.rules` re-enforces
-membership server-side for any future Firestore data.
+screen only; signed-in user whose domain is not in `ALLOWED_DOMAINS` →
+signed out; with a domain restriction set (currently
+`syss.edu.hk`), every student on that domain passes — with no
+domain restriction, a `members/{email}` doc is required instead.
+`firestore.rules` re-enforces access server-side for any future
+Firestore data.
