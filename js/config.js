@@ -12,7 +12,7 @@ export const firebaseConfig = {
 
 // Optional: restrict who may use the site, e.g. ["syss.edu.hk"].
 // Leave empty [] to allow any signed-in Google account.
-export const ALLOWED_DOMAINS = [];
+export const ALLOWED_DOMAINS = ["syss.edu.hk"];
 
 export const isConfigured = () =>
   firebaseConfig.apiKey !== "REPLACE_WITH_YOURS" && firebaseConfig.projectId !== "REPLACE_WITH_YOURS";
