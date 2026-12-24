@@ -102,6 +102,15 @@ if (cmd === "status") {
   console.log("missing in KV:", diff(localIds, kvIds));
   console.log("extra in Firestore:", diff(fsIds, localIds));
   console.log("extra in KV:", diff(kvIds, localIds));
+} else if (cmd === "users") {
+  const gt = gcloudToken();
+  const data = await api("https://identitytoolkit.googleapis.com/v1/projects/physicsdiablo/accounts:query",
+    { method: "POST", token: gt, body: { limit: 1000 } });
+  console.log(`Firebase Auth users: ${data.recordsCount || 0}`);
+  for (const u of data.userInfo || []) {
+    const last = u.lastLoginAt ? new Date(Number(u.lastLoginAt)).toISOString() : "-";
+    console.log(`  ${u.email} | ${u.displayName || ""} | last login ${last}`);
+  }
 } else {
-  console.log("usage: node tools/admin.mjs status | seed [--firestore] [--kv] [--only=ID,...] | delete ID... | check");
+  console.log("usage: node tools/admin.mjs status | seed [--firestore] [--kv] [--only=ID,...] | delete ID... | check | users");
 }
